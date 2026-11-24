@@ -17,28 +17,17 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
   onOpenGuide
 }) => {
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-800/90 via-slate-900 to-slate-950 border border-slate-700/60 p-6 sm:p-8 mb-8 shadow-2xl">
+    <div className="bonplan-hero relative overflow-hidden rounded-3xl p-5 sm:p-8 mb-8">
       {/* Background glow effects */}
-      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-1/3 -mb-20 w-80 h-80 rounded-full bg-teal-500/10 blur-3xl pointer-events-none" />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         {/* Left text */}
         <div className="lg:col-span-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
-            <Flame className="w-3.5 h-3.5" />
-            Méthode Cumul d'Applications (@nelson_mrq)
-          </div>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-3">
-            Ne payez plus vos courses : <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
-              Cumulez les applications et faites-vous payer.
-            </span>
-          </h1>
+          <h1 className="font-bold text-white mb-3">Comparez vos offres de courses</h1>
 
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed mb-6">
-            OptiDeal centralise et croise en temps réel les promotions de catalogues (Carrefour, Leclerc, Intermarché), les bons de réduction à imprimer (Envie de Plus, MVEC) et les applications de cashback (Shopmium, Coupon Network, Quoty, Fidmarques).
+            Retrouvez les prix estimés après remise, coupon et remboursement.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -61,7 +50,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
         </div>
 
         {/* Right metrics card */}
-        <div className="lg:col-span-4 grid grid-cols-2 gap-3">
+        <div className="bonplan-benefits lg:col-span-4 grid grid-cols-2 gap-3">
           <div className="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-4 flex flex-col justify-between">
             <div className="flex items-center justify-between text-slate-400 mb-2">
               <span className="text-xs font-semibold">100% Remboursés</span>

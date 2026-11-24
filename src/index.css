@@ -21,3 +21,13 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #475569;
 }
+
+/* Shopping comparison */
+.bonplan-hero { background: #142922; border: 1px solid #33584c; box-shadow: none; }
+.bonplan-hero h1 { font-size: clamp(1.9rem, 5vw, 3.6rem); line-height: 1.03; letter-spacing: -.058em; text-wrap: balance; }
+.bonplan-hero p { color: #c0d9ce; max-width: 54ch; }
+.bonplan-hero :where(button, a):focus-visible { outline: 2px solid #9cebd4; outline-offset: 4px; }
+.bonplan-hero .bonplan-benefits > div { background: #203b31; border-color: #416456; box-shadow: none; min-width: 0; }
+@media (max-width: 400px) {
+  .bonplan-hero .bonplan-benefits { grid-template-columns: minmax(0, 1fr); }
+}
