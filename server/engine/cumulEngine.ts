@@ -1,6 +1,13 @@
 import { CombinedCumulDeal, RawDeal, StepAction, StoreDiscount, CouponReduction, CashbackReduction } from '../types.js';
 import { INITIAL_COMBINED_DEALS } from '../data/initialDeals.js';
 
+function discountAmount(deal: RawDeal, price: number): number {
+  if (deal.discountType === 'free') return price;
+  if (!Number.isFinite(deal.discountValue) || deal.discountValue <= 0) return 0;
+  const amount = deal.discountType === 'percentage' ? price * Math.min(100, deal.discountValue) / 100 : deal.discountValue;
+  return Number(amount.toFixed(2));
+}
+
 export class CumulEngine {
   private combinedDeals: CombinedCumulDeal[] = [...INITIAL_COMBINED_DEALS];
 
@@ -52,7 +59,9 @@ export class CumulEngine {
   }
 
   public lookupBarcode(ean: string): CombinedCumulDeal | undefined {
-    return this.combinedDeals.find(d => d.ean === ean || d.ean.includes(ean));
+    const barcode = ean.trim();
+    if (!barcode) return undefined;
+    return this.combinedDeals.find(d => d.ean === barcode);
   }
 
   /**
@@ -62,11 +71,16 @@ export class CumulEngine {
     const dealsByEan = new Map<string, RawDeal[]>();
 
     for (const raw of rawDeals) {
-      for (const ean of raw.ean) {
+      for (const value of new Set(raw.ean.map(ean => ean.trim()))) {
+        if (!value) continue;
+        const ean = value;
         if (!dealsByEan.has(ean)) {
           dealsByEan.set(ean, []);
         }
-        dealsByEan.get(ean)!.push(raw);
+        const candidates = dealsByEan.get(ean)!;
+        if (!candidates.some(deal => deal.source === raw.source && deal.id === raw.id)) {
+          candidates.push(raw);
+        }
       }
     }
 
@@ -82,17 +96,17 @@ export class CumulEngine {
 
       if (!storeDeal && couponDeals.length === 0 && cashbackDeals.length === 0) continue;
 
-      const basePrice = storeDeal?.basePriceEstimate || 4.50;
+      const priceEstimates = [storeDeal?.basePriceEstimate, ...list.map(deal => deal.basePriceEstimate)];
+      const basePrice = priceEstimates.find(price => typeof price === 'number' && Number.isFinite(price) && price > 0) ?? 4.50;
+      const store = storeDeal?.eligibleStores[0] || storeDeal?.sourceName || 'Carrefour';
       let storeDiscount: StoreDiscount | undefined;
 
       if (storeDeal) {
-        const amount = storeDeal.discountType === 'percentage'
-          ? Number(((basePrice * storeDeal.discountValue) / 100).toFixed(2))
-          : storeDeal.discountValue;
+        const amount = discountAmount(storeDeal, basePrice);
 
         storeDiscount = {
           source: storeDeal.sourceName,
-          label: `${storeDeal.discountValue}% ${storeDeal.conditions}`,
+          label: storeDeal.conditions || storeDeal.title,
           type: storeDeal.sourceType === 'store_loyalty' ? 'cagnotte' : 'immediate',
           amount
         };
@@ -103,7 +117,7 @@ export class CumulEngine {
         sourceName: c.sourceName,
         type: 'printable',
         label: c.title,
-        amount: c.discountValue,
+        amount: discountAmount(c, basePrice),
         url: c.directUrl
       }));
 
@@ -111,7 +125,7 @@ export class CumulEngine {
         source: cb.source,
         sourceName: cb.sourceName,
         label: cb.title,
-        amount: cb.discountValue,
+        amount: discountAmount(cb, basePrice),
         url: cb.directUrl
       }));
 
@@ -122,7 +136,7 @@ export class CumulEngine {
       const netPrice = Number((basePrice - totalDiscount).toFixed(2));
       const discountPercent = Number(((totalDiscount / basePrice) * 100).toFixed(1));
       const isProfitable = netPrice < 0;
-      const isFree = netPrice <= 0.10;
+      const isFree = netPrice <= 0;
 
       const primary = storeDeal || couponDeals[0] || cashbackDeals[0];
 
@@ -142,7 +156,7 @@ export class CumulEngine {
       steps.push({
         step: stepNum++,
         phase: 'en_magasin',
-        action: `Passage en caisse chez ${storeDeal ? storeDeal.eligibleStores[0] : 'le magasin de votre choix'}`,
+        action: `Passage en caisse chez ${storeDeal ? store : 'le magasin de votre choix'}`,
         tip: 'Présentez la carte de fidélité et donnez vos coupons papier.',
         badge: 'Caisse'
       });
@@ -164,7 +178,7 @@ export class CumulEngine {
         category: primary.category,
         imageUrl: primary.imageUrl,
         ean,
-        store: storeDeal ? (storeDeal.eligibleStores[0].includes('Carrefour') ? 'Carrefour' : storeDeal.eligibleStores[0].includes('Leclerc') ? 'E.Leclerc' : 'Intermarché') : 'Carrefour',
+        store,
         basePrice,
         storeDiscount,
         coupons,
