@@ -1,10 +1,11 @@
 import React from 'react';
-import { CombinedCumulDeal, Category } from '../types';
+import { CombinedCumulDeal } from '../types';
 import { DealCard } from './DealCard';
-import { Search, Flame, Sparkles, Filter, SlidersHorizontal, RefreshCw } from 'lucide-react';
+import { Search, Flame, Sparkles, Filter, SlidersHorizontal, RefreshCw, X } from 'lucide-react';
 
 interface DealsFeedProps {
   deals: CombinedCumulDeal[];
+  loading?: boolean;
   search: string;
   setSearch: (s: string) => void;
   selectedCategory: string;
@@ -28,13 +29,14 @@ const CATEGORIES = [
   'Alimentaire',
   'Boissons',
   'Bébé & Enfant',
-  'Animaux'
+  'Animaux',
 ];
 
 const STORES = ['Tous', 'Carrefour', 'E.Leclerc', 'Intermarché', 'Auchan'];
 
 export const DealsFeed: React.FC<DealsFeedProps> = ({
   deals,
+  loading = false,
   search,
   setSearch,
   selectedCategory,
@@ -48,56 +50,73 @@ export const DealsFeed: React.FC<DealsFeedProps> = ({
   basketDealIds,
   onToggleBasket,
   onOpenDetails,
-  onResetFilters
+  onResetFilters,
 }) => {
+  const hasActiveFilters = Boolean(
+    search || selectedCategory !== 'Toutes' || selectedStore !== 'Tous' || onlyProfitable || onlyFree
+  );
+
   return (
-    <div className="space-y-6">
-      {/* Search and Quick toggles */}
-      <div className="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+    <section aria-label="Catalogue des bons plans" className="space-y-6">
+      {/* Search and Filter Controls */}
+      <div className="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3">
           {/* Search bar */}
           <div className="relative flex-1">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <label htmlFor="deals-search-input" className="sr-only">
+              Rechercher par produit, marque ou code EAN
+            </label>
+            <Search
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"
+              aria-hidden="true"
+            />
             <input
+              id="deals-search-input"
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Rechercher par produit, marque (Ariel, Dove, Pampers) ou code EAN..."
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all"
+              className="w-full min-h-[44px] pl-10 pr-10 py-2.5 bg-[#0B1120] border border-slate-700 rounded-xl text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 transition-colors duration-150"
             />
             {search && (
               <button
+                type="button"
                 onClick={() => setSearch('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-white"
+                aria-label="Effacer la recherche"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
               >
-                Effacer
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             )}
           </div>
 
           {/* Quick toggle buttons */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
             <button
+              type="button"
               onClick={() => setOnlyProfitable(!onlyProfitable)}
-              className={`px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
+              aria-pressed={onlyProfitable}
+              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-colors duration-150 flex items-center gap-1.5 whitespace-nowrap ${
                 onlyProfitable
-                  ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/30'
-                  : 'bg-slate-900 hover:bg-slate-700/60 text-slate-300 border border-slate-700'
+                  ? 'bg-emerald-400 text-slate-950 border border-emerald-300'
+                  : 'bg-[#0B1120] hover:bg-slate-800 text-slate-200 border border-slate-700'
               }`}
             >
-              <Flame className="w-3.5 h-3.5" />
+              <Flame className="w-4 h-4" aria-hidden="true" />
               <span>Bénéficiaires (+€)</span>
             </button>
 
             <button
+              type="button"
               onClick={() => setOnlyFree(!onlyFree)}
-              className={`px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
+              aria-pressed={onlyFree}
+              className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-colors duration-150 flex items-center gap-1.5 whitespace-nowrap ${
                 onlyFree
-                  ? 'bg-teal-500 text-slate-950 shadow-md shadow-teal-500/30'
-                  : 'bg-slate-900 hover:bg-slate-700/60 text-slate-300 border border-slate-700'
+                  ? 'bg-amber-400 text-slate-950 border border-amber-300'
+                  : 'bg-[#0B1120] hover:bg-slate-800 text-slate-200 border border-slate-700'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-4 h-4" aria-hidden="true" />
               <span>100% Remboursés</span>
             </button>
           </div>
@@ -105,62 +124,119 @@ export const DealsFeed: React.FC<DealsFeedProps> = ({
 
         {/* Store pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 no-scrollbar text-xs">
-          <span className="text-slate-400 font-semibold flex items-center gap-1 mr-1 flex-shrink-0">
-            <Filter className="w-3.5 h-3.5" /> Enseigne :
+          <span className="text-slate-400 font-semibold flex items-center gap-1.5 mr-1 flex-shrink-0">
+            <Filter className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+            Enseigne :
           </span>
-          {STORES.map((st) => (
-            <button
-              key={st}
-              onClick={() => setSelectedStore(st)}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all flex-shrink-0 ${
-                selectedStore === st
-                  ? 'bg-emerald-500 text-slate-950 font-bold'
-                  : 'bg-slate-900 text-slate-300 border border-slate-700/70 hover:bg-slate-700/60'
-              }`}
-            >
-              {st}
-            </button>
-          ))}
+          {STORES.map((st) => {
+            const active = selectedStore === st;
+            return (
+              <button
+                key={st}
+                type="button"
+                onClick={() => setSelectedStore(st)}
+                aria-pressed={active}
+                className={`min-h-[36px] px-3.5 py-1.5 rounded-lg font-semibold transition-colors duration-150 flex-shrink-0 ${
+                  active
+                    ? 'bg-emerald-400 text-slate-950 font-bold'
+                    : 'bg-[#0B1120] text-slate-300 border border-slate-700/80 hover:bg-slate-800 hover:text-white'
+                }`}
+              >
+                {st}
+              </button>
+            );
+          })}
         </div>
 
         {/* Category pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-xs border-t border-slate-700/50 pt-3">
-          <span className="text-slate-400 font-semibold flex items-center gap-1 mr-1 flex-shrink-0">
-            <SlidersHorizontal className="w-3.5 h-3.5" /> Rayon :
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-xs border-t border-slate-800 pt-3">
+          <span className="text-slate-400 font-semibold flex items-center gap-1.5 mr-1 flex-shrink-0">
+            <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+            Rayon :
           </span>
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-lg font-medium transition-all flex-shrink-0 ${
-                selectedCategory === cat
-                  ? 'bg-emerald-500 text-slate-950 font-bold'
-                  : 'bg-slate-900 text-slate-300 border border-slate-700/70 hover:bg-slate-700/60'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+          {CATEGORIES.map((cat) => {
+            const active = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                aria-pressed={active}
+                className={`min-h-[36px] px-3.5 py-1.5 rounded-lg font-semibold transition-colors duration-150 flex-shrink-0 ${
+                  active
+                    ? 'bg-emerald-400 text-slate-950 font-bold'
+                    : 'bg-[#0B1120] text-slate-300 border border-slate-700/80 hover:bg-slate-800 hover:text-white'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       {/* Results Header count */}
-      <div className="flex items-center justify-between text-xs text-slate-400 px-1">
-        <div>
-          Trouvé <span className="text-white font-bold">{deals.length}</span> opportunité(s) de cumul actif
-          {(search || selectedCategory !== 'Toutes' || selectedStore !== 'Tous' || onlyProfitable || onlyFree) && (
+      <div
+        aria-live="polite"
+        className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 px-1"
+      >
+        <div className="flex flex-wrap items-center gap-3">
+          <span>
+            {loading ? (
+              'Chargement des opportunités...'
+            ) : (
+              <>
+                Trouvé <span className="text-white font-bold tabular-nums">{deals.length}</span>{' '}
+                opportunité{deals.length > 1 ? 's' : ''} de cumul actif
+              </>
+            )}
+          </span>
+          {hasActiveFilters && (
             <button
+              type="button"
               onClick={onResetFilters}
-              className="ml-3 text-emerald-400 hover:underline inline-flex items-center gap-1"
+              className="text-emerald-400 hover:text-emerald-300 hover:underline font-semibold inline-flex items-center gap-1.5 py-1"
             >
-              <RefreshCw className="w-3 h-3" /> Réinitialiser les filtres
+              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Réinitialiser les filtres</span>
             </button>
           )}
         </div>
       </div>
 
       {/* Deals Grid */}
-      {deals.length > 0 ? (
+      {loading ? (
+        <div
+          aria-busy="true"
+          aria-label="Chargement des offres"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+        >
+          {Array.from({ length: 6 }).map((_, index) => (
+            <div
+              key={index}
+              className="bg-[#111827] border border-slate-800 rounded-2xl p-4 space-y-4"
+            >
+              <div className="flex justify-between">
+                <div className="h-5 w-24 rounded-full bg-slate-800" />
+                <div className="h-5 w-28 rounded-full bg-slate-800" />
+              </div>
+              <div className="flex gap-3">
+                <div className="w-20 h-20 rounded-xl bg-slate-800 flex-shrink-0" />
+                <div className="flex-1 space-y-2">
+                  <div className="h-3 w-24 rounded bg-slate-800" />
+                  <div className="h-4 w-full rounded bg-slate-800" />
+                  <div className="h-3 w-32 rounded bg-slate-800" />
+                </div>
+              </div>
+              <div className="h-20 rounded-xl bg-slate-900 border border-slate-800" />
+              <div className="grid grid-cols-2 gap-2 pt-2">
+                <div className="h-10 rounded-xl bg-slate-800" />
+                <div className="h-10 rounded-xl bg-slate-800" />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : deals.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {deals.map((deal) => (
             <DealCard
@@ -173,22 +249,25 @@ export const DealsFeed: React.FC<DealsFeedProps> = ({
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 bg-slate-800/40 border border-slate-800 rounded-3xl p-8">
-          <div className="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center mx-auto mb-4 text-slate-500">
-            <Search className="w-8 h-8" />
+        <div className="text-center py-16 bg-[#111827] border border-slate-800 rounded-3xl p-8">
+          <div className="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center mx-auto mb-4 text-slate-400">
+            <Search className="w-7 h-7" aria-hidden="true" />
           </div>
-          <h3 className="text-base font-bold text-white mb-2">Aucun bon plan ne correspond à vos filtres</h3>
+          <h3 className="font-display text-lg font-bold text-white mb-2">
+            Aucun bon plan ne correspond à vos filtres
+          </h3>
           <p className="text-sm text-slate-400 max-w-md mx-auto mb-6">
             Essayez de chercher une autre marque ou réinitialisez les critères pour voir tous les cumuls disponibles.
           </p>
           <button
+            type="button"
             onClick={onResetFilters}
-            className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-lg transition-all"
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs transition-colors duration-150"
           >
             Afficher toutes les offres
           </button>
         </div>
       )}
-    </div>
+    </section>
   );
 };

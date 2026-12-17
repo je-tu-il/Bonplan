@@ -46,7 +46,7 @@ export const App: React.FC = () => {
     freeDealsCount: 0,
     totalSources: 7,
     totalPossibleSavings: 0,
-    lastSyncTime: ''
+    lastSyncTime: '',
   });
 
   // Save basket to localStorage
@@ -76,7 +76,7 @@ export const App: React.FC = () => {
         category: selectedCategory,
         store: selectedStore,
         onlyProfitable,
-        onlyFree
+        onlyFree,
       });
       setDeals(res.deals);
     } catch (err) {
@@ -97,7 +97,7 @@ export const App: React.FC = () => {
       return;
     }
 
-    const payload = basket.map(b => ({ dealId: b.deal.id, quantity: b.quantity }));
+    const payload = basket.map((b) => ({ dealId: b.deal.id, quantity: b.quantity }));
     optimizeBasket(payload)
       .then(setOptimizationResult)
       .catch(console.error);
@@ -106,9 +106,9 @@ export const App: React.FC = () => {
   // Basket operations
   const handleToggleBasket = (deal: CombinedCumulDeal) => {
     setBasket((prev) => {
-      const exists = prev.find(item => item.deal.id === deal.id);
+      const exists = prev.find((item) => item.deal.id === deal.id);
       if (exists) {
-        return prev.filter(item => item.deal.id !== deal.id);
+        return prev.filter((item) => item.deal.id !== deal.id);
       } else {
         return [...prev, { deal, quantity: 1 }];
       }
@@ -118,7 +118,7 @@ export const App: React.FC = () => {
   const handleUpdateQuantity = (dealId: string, delta: number) => {
     setBasket((prev) => {
       return prev
-        .map(item => {
+        .map((item) => {
           if (item.deal.id === dealId) {
             const newQty = item.quantity + delta;
             return newQty > 0 ? { ...item, quantity: newQty } : null;
@@ -130,7 +130,7 @@ export const App: React.FC = () => {
   };
 
   const handleRemoveFromBasket = (dealId: string) => {
-    setBasket((prev) => prev.filter(item => item.deal.id !== dealId));
+    setBasket((prev) => prev.filter((item) => item.deal.id !== dealId));
   };
 
   const handleClearBasket = () => {
@@ -145,10 +145,18 @@ export const App: React.FC = () => {
     setOnlyFree(false);
   };
 
-  const basketDealIds = basket.map(b => b.deal.id);
+  const basketDealIds = basket.map((b) => b.deal.id);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-950">
+    <div className="min-h-screen flex flex-col bg-[#0B1120] text-slate-50 font-sans selection:bg-emerald-400 selection:text-slate-950">
+      {/* Skip to content link for keyboard navigation */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-emerald-400 focus:text-slate-950 focus:font-bold focus:text-sm"
+      >
+        Aller au contenu principal
+      </a>
+
       {/* Navigation bar */}
       <Navbar
         activeTab={activeTab}
@@ -158,7 +166,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main content container */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <main id="main-content" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {activeTab === 'deals' && (
           <div>
             <HeroBanner
@@ -174,6 +182,7 @@ export const App: React.FC = () => {
 
             <DealsFeed
               deals={deals}
+              loading={loading}
               search={search}
               setSearch={setSearch}
               selectedCategory={selectedCategory}
@@ -219,12 +228,12 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-900 bg-slate-950 py-8 text-xs text-slate-500 text-center">
-        <div className="max-w-7xl mx-auto px-4 space-y-2">
-          <p className="font-semibold text-slate-400">
-            OptiDeal • Inspiré de la stratégie de cumul de bons plans et remboursements (@nelson_mrq)
+      <footer className="border-t border-slate-800/80 bg-[#0F172A] py-8 pb-24 md:pb-8 text-xs text-slate-400 text-center print:hidden">
+        <div className="max-w-7xl mx-auto px-4 space-y-1.5">
+          <p className="font-semibold text-slate-200">
+            OptiDeal &bull; Inspiré de la stratégie de cumul de bons plans et remboursements (@nelson_mrq)
           </p>
-          <p>
+          <p className="text-slate-400">
             Centralise Shopmium, Coupon Network, Envie de Plus, Ma Vie En Couleurs, Carrefour, Leclerc, Intermarché et les ODR françaises.
           </p>
         </div>
