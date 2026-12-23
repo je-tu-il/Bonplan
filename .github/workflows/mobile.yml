@@ -43,6 +43,7 @@ jobs:
           npm i @capacitor/cli@7 @capacitor/core@7 @capacitor/android@7
           cp -r $GITHUB_WORKSPACE/www $GITHUB_WORKSPACE/capacitor.config.json .
           npx cap add android
+          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.CAMERA" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
           [ -f $GITHUB_WORKSPACE/app-icon.png ] && for d in android/app/src/main/res/mipmap-*; do cp $GITHUB_WORKSPACE/app-icon.png $d/ic_launcher.png; cp $GITHUB_WORKSPACE/app-icon.png $d/ic_launcher_round.png; rm -f $d/ic_launcher_foreground.png; done; rm -rf android/app/src/main/res/mipmap-anydpi-v26 || true
           cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk $GITHUB_WORKSPACE/Bonplan.apk
@@ -64,6 +65,9 @@ jobs:
           npm i @capacitor/cli@7 @capacitor/core@7 @capacitor/ios@7
           cp -r $GITHUB_WORKSPACE/www $GITHUB_WORKSPACE/capacitor.config.json .
           npx cap add ios
+          P=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSCameraUsageDescription string Pour scanner un code-barres ou photographier un bon." $P
+          /usr/libexec/PlistBuddy -c "Add :NSPhotoLibraryUsageDescription string Pour ajouter un bon depuis tes photos." $P
           npx cap sync ios
           cd ios/App
           xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build

@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
-title OptiDeal - Cumuls et Remboursements
+title Bonplan
 echo ====================================================
-echo   OptiDeal - Optimiseur de Promotions Courses
+echo   Bonplan
 echo ====================================================
 cd /d "%~dp0"
 if not exist node_modules (
