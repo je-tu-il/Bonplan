@@ -1,9 +1,9 @@
 name: Offres du jour
 
-# Chaque matin : lit les sources, écarte les offres expirées ou épuisées, publie offers.json.
+# Quatre fois par jour : lit les sources, écarte les offres expirées ou épuisées, publie offers.json.
 on:
   schedule:
-    - cron: '15 5 * * *'
+    - cron: '15 5,10,15,19 * * *'
   workflow_dispatch:
 
 permissions:

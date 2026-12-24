@@ -32,6 +32,23 @@ export function dates(text, published) {
   return { from: null, until: m ? make(m[1], m[2], m[3]) : null };
 }
 
+// « (via 5,05€ en bon d'achat et ODR 2,53€) » : ce qui revient après la caisse, et sous quelle forme.
+export function returns(title, text = '') {
+  const out = { card: 0, voucher: 0, odr: 0, app: null };
+  for (const [, inside] of title.matchAll(/\(([^)]*)\)/g)) {
+    if (!/via|odr|rembours|cagnott|carte|bons? d.achat/i.test(inside)) continue;
+    for (const part of inside.split(/\s(?:et|puis)\s|[&+]/i)) {
+      const n = euros(part.match(/(\d+(?:[.,]\d+)?)\s*€/)?.[1]);
+      if (!n) continue;
+      if (/odr|rembours|shopmium|coupon network|quoty/i.test(part)) out.odr += n;
+      else if (/bons? d.achat/i.test(part)) out.voucher += n;
+      else if (/carte|fid|cagnott/i.test(part)) out.card += n;
+    }
+  }
+  if (out.odr) out.app = ['Shopmium', 'Coupon Network', 'Quoty', 'FidMarques'].find(a => (title + text).toLowerCase().includes(a.toLowerCase())) || null;
+  return out;
+}
+
 export function dealabs(xml) {
   return (xml.match(/<item>[\s\S]*?<\/item>/g) || []).map(x => {
     const tag = n => x.match(new RegExp(`<${n}>([\\s\\S]*?)</${n}>`))?.[1] || '';
@@ -40,13 +57,13 @@ export function dealabs(xml) {
     const price = euros(merchant.match(/price="([^"]*)"/)?.[1]);
     const rawTitle = clean(tag('title')), text = clean(tag('description'));
     const published = new Date(tag('pubDate')).toISOString();
-    // Sur Dealabs, le prix affiché tient déjà compte de ce qui revient sur la carte.
-    const card = euros(rawTitle.match(/via\s+([\d.,\s]+)\s*€\s+(?:sur|de|en)\s+[^)]*(?:carte|fid|cagnott)/i)?.[1]);
+    // Sur Dealabs, le prix affiché tient déjà compte de tout ce qui revient ensuite.
+    const rayon = price === null && /\d+\s*%|\d+\s*€\s*(?:offerts?|rembours|en bons?)/i.test(rawTitle) && /rembours|bons? d.achat|cagnott|carte de fid|offert|[ée]conomies/i.test(rawTitle);
     const link = decode(tag('link')).split('?')[0];
     return {
-      id: 'dealabs-' + (link.match(/(\d+)$/)?.[1] || link), source: 'dealabs', kind: 'promo',
-      store: storeName(name), brand: '', title: rawTitle.replace(/\s*\((?:via|sélection de)[^)]*\)/gi, '').replace(/^\[[^\]]*\]\s*/, ''),
-      price, card: card || 0, off: 0, published, url: link, stock: true, ...dates(rawTitle + ' ' + text, published),
+      id: 'dealabs-' + (link.match(/(\d+)$/)?.[1] || link), source: 'dealabs', kind: rayon ? 'rayon' : 'promo',
+      store: storeName(name), brand: '', title: rawTitle.replace(/\s*\((?:via|sélection de|[^)]*\bODR\b)[^)]*\)/gi, '').replace(/^\[[^\]]*\]\s*/, ''),
+      price, drive: /drive/i.test(name), ...returns(rawTitle, text), off: 0, published, url: link, stock: true, ...dates(rawTitle + ' ' + text, published),
     };
   });
 }
@@ -63,19 +80,44 @@ export function mavieencouleurs(html, now) {
     seen.set(id, {
       id: 'mvc-' + id, source: 'mavieencouleurs', kind: 'bon', store: null,
       brand: clean(x.match(/title-info">[\s\S]*?<span>([^<]*)<\/span>/)?.[1]), title: title[0].toUpperCase() + title.slice(1),
-      price: null, card: 0, off, published: now, from: null, until: until ? isoDate(until[1], until[2], until[3]) : null,
+      price: null, card: 0, voucher: 0, odr: 0, app: null, off, published: now, from: null, until: until ? isoDate(until[1], until[2], until[3]) : null,
       url: 'https://www.mavieencouleurs.fr/bons-de-reduction', stock: !x.includes('br-outstock-item'),
     });
   }
   return [...seen.values()];
 }
 
+// Bons de Lactalis, Nestlé et autres marques : imprimés, ou remboursés sur photo du ticket.
+export function enviedebienmanger(html, now) {
+  return html.split(/(?=<div data-br-id="\d+" class=")/).filter(x => x.startsWith('<div data-br-id')).map(x => {
+    const id = x.match(/data-br-id="(\d+)"/)[1], title = clean(x.match(/product__title[^>]*>([\s\S]*?)<\/div>/)?.[1]);
+    return {
+      id: 'edbm-' + id, source: 'edbm', kind: 'bon', store: null, brand: clean(x.match(/product__logo">\s*<img[^>]*alt="([^"]*)"/)?.[1]).replace(/^logo\s+/i, ''), title,
+      price: null, card: 0, voucher: 0, odr: 0, app: /value="mobile"/.test(x) ? 'Imprimer ou se faire rembourser' : 'À imprimer',
+      off: euros(x.match(/discount__amount">\s*-?([\d,.]+)/)?.[1]) || 0, published: now, from: null, until: null,
+      url: 'https://www.enviedebienmanger.fr/bons-de-reduction', stock: true,
+    };
+  }).filter(o => o.title && o.off > 0);
+}
+
+// Cashback immédiat quand on paie ses courses avec une carte cadeau achetée juste avant.
+export function poulpeo(html) {
+  const best = new Map();
+  for (const [, attrs] of html.matchAll(/data-offer-id="\d+"([^>]{0,900})>/g)) {
+    const get = k => decode(attrs.match(new RegExp(`data-${k}="([^"]*)"`))?.[1]);
+    const store = storeName(get('sort-name')), rate = +get('sort-cashback');
+    if (get('offer-type') !== 'giftcard-cashback' || !store || !(rate > 0 && rate < 30)) continue;
+    if (!best.has(store) || best.get(store).rate < rate) best.set(store, { store, rate, app: 'Poulpeo', where: get('validity') === 'instore' ? 'en magasin' : 'en magasin et en ligne', url: 'https://www.poulpeo.com/' });
+  }
+  return [...best.values()];
+}
+
 // Une offre n'est publiée que si elle passe tous ces contrôles.
 export function reject(o, now) {
   const today = now.slice(0, 10), age = (new Date(now) - new Date(o.published)) / 864e5;
   if (!o.title || !/^https:\/\//.test(o.url)) return 'illisible';
-  if (o.kind === 'promo' && !o.store) return 'pas un supermarché';
-  if (o.kind === 'promo' && /\((\d{2}|2[AB])\)/.test(o.title)) return 'une seule ville';
+  if (o.kind !== 'bon' && !o.store) return 'pas un supermarché';
+  if (o.kind !== 'bon' && /\((\d{2}|2[AB])\)/.test(o.title)) return 'une seule ville';
   if (o.kind === 'promo' && !(o.price >= 0 && o.price !== null)) return 'sans prix';
   if (!o.stock) return 'épuisée';
   if (o.until && o.until < today) return 'expirée';

@@ -6,6 +6,8 @@
 |---|---|---|
 | Dealabs | Flux RSS public | 150 annonces lues, une douzaine gardées |
 | Ma Vie en Couleurs | Page publique, autorisée par son robots.txt | 36 lignes lues, 0 gardée : 21 expirées depuis le 30/11 mais encore affichées par le site, 15 épuisées |
+| Envie de Bien Manger | Page publique, autorisée par son robots.txt | 9 bons lisibles sur 27, imprimables ou remboursés (24/12/2026) |
+| Poulpeo | Page d'accueil publique, autorisée | Cashback sur cartes cadeaux : Carrefour 3,6 %, Auchan 3 %, Intermarché 2,5 % (24/12/2026) |
 | Open Food Facts | API ouverte | Reconnaît un produit scanné |
 
 ## Ce qui ne peut pas être aspiré
@@ -18,6 +20,27 @@
 
 Je n'ai pas pu établir la liste exacte des applications utilisées par nelson_mrq. À compléter depuis son compte.
 
+## Le cumul : comment une promo s'ajoute à une promo
+
+Deux avantages s'additionnent quand ils ne sont pas payés par la même personne :
+
+| Couche | Qui paie | Dans Bonplan |
+|---|---|---|
+| Promo du magasin | l'enseigne | oui |
+| Carte de fidélité, bon d'achat | l'enseigne, plus tard | oui |
+| Bon de réduction en caisse | la marque | oui, rapproché par marque |
+| Carte cadeau avec cashback | le site de cashback | oui, par enseigne |
+| Remboursement sur ticket (Shopmium, Coupon Network…) | la marque | oui si l'annonce le cite ; la liste complète demande un accord |
+| Cashback bancaire (Joko, cartes bancaires) | le commerçant | à ajouter : dépend du compte de chacun |
+
+Limites : certains bons refusent le cumul, et deux avantages de la même carte de fidélité ne s'ajoutent pas toujours. L'application écrit « À vérifier » quand le rapprochement vient d'elle.
+
+## Actualiser vite
+
+- Aujourd'hui : relevé quatre fois par jour, relecture à chaque retour dans l'application, bouton « Actualiser maintenant ».
+- Avec des partenaires : ils envoient l'offre dès qu'elle change (flux Awin, Effinity ou Kwanko), donc quelques minutes de délai.
+- Avec un serveur : trois signalements « ne marche pas » retirent l'offre pour tout le monde.
+
 ## Garder l'utilisateur dans l'application
 
 - Fait : offres, liste de courses, scan et bons photographiés à montrer en caisse restent dans l'app.
@@ -26,7 +49,7 @@ Je n'ai pas pu établir la liste exacte des applications utilisées par nelson_m
 
 ## Vérification des offres
 
-Fait : date de fin, stock, prix présent, vrai supermarché, ancienneté, doublons, avec un contrôle chaque matin puis un second dans l'app.
+Fait : date de fin, stock, prix présent, vrai supermarché, ancienneté, doublons, avec quatre contrôles par jour puis un second dans l'app.
 À ajouter avec un serveur : compter les signalements « ne marche pas ». Aujourd'hui, ce bouton masque l'offre seulement sur le téléphone.
 
 ## Quel modèle est viable

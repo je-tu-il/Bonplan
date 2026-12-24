@@ -1,5 +1,5 @@
 /* Étiquettes de rayon : papier blanc, gros prix noir, rail vert du magasin. */
-:root{--rail:#0b5d3b;--rail2:#084a2f;--floor:#e6ebe7;--ink:#141a16;--soft:#59645d;--flash:#ffe04a;--bon:#c8102e}
+:root{--rail:#12211a;--rail2:#12211a;--floor:#eceae3;--ink:#141a16;--soft:#59645d;--flash:#ffe04a;--bon:#c8102e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--floor);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
@@ -14,11 +14,12 @@ h1{font-size:23px;letter-spacing:-.4px}
 .search button{width:52px;height:48px;border-radius:6px;background:var(--flash);color:var(--ink);font-weight:700;display:grid;place-items:center}
 main{max-width:620px;margin:0 auto;padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
 .stores{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
-.stores button{flex:none;min-height:44px;padding:0 14px;border-radius:6px;font-weight:600;color:var(--soft)}
-.stores [aria-pressed=true]{background:var(--ink);color:#fff}
+.stores button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;font-weight:700;background:#fff;opacity:.92}
+.stores [aria-pressed=true]{box-shadow:0 0 0 3px var(--floor),0 0 0 6px var(--ink);opacity:1}
+.stores{padding:6px 6px 14px}
 .found{padding:4px 4px 14px}.found strong{display:block;font-size:20px}.found button{text-decoration:underline;min-height:44px;padding:0}
 .labels{display:grid;gap:10px}
-.label{display:flex;background:#fff;border-radius:4px;border-bottom:5px solid var(--rail);min-height:128px}
+.label{display:flex;background:#fff;border-radius:4px;border-left:8px solid var(--rail);border-radius:10px;min-height:128px}
 .body{flex:1;min-width:0;text-align:left;padding:12px 4px 10px 14px;display:flex;flex-direction:column;gap:3px}
 .where{font-weight:700;color:var(--rail);font-size:15px}
 .title{font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -62,3 +63,13 @@ dialog::backdrop{background:#0b1a12a8}
 .field{display:grid;gap:4px;font-weight:600}.field input{height:48px;border:1px solid #98a89d;border-radius:6px;padding:0 12px;background:#fff}
 .full{position:fixed;inset:0;z-index:5;background:#fff;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
 .full img{flex:1;min-height:0;object-fit:contain}.full div{display:flex;gap:10px;margin-top:12px}.full div button{flex:1;min-height:52px}
+
+.store{display:inline-block;align-self:flex-start;justify-self:start;font-size:14px;font-weight:800;line-height:1;padding:7px 10px;border-radius:6px;letter-spacing:-.1px}
+.lead{padding:10px 4px 18px}.lead h2{font-size:30px;line-height:1.08;letter-spacing:-1px;margin-bottom:8px;text-wrap:balance}.lead p{color:var(--soft)}
+.plan{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;background:#fff;border-radius:14px;padding:14px 16px 16px}
+.fall{display:flex;align-items:baseline;gap:10px}.fall s{color:var(--soft);font-size:18px}.fall strong{font-size:38px;line-height:1;letter-spacing:-1.8px}.fall em{margin-left:auto;font-style:normal;font-weight:800;font-size:18px;background:var(--flash);padding:4px 9px;border-radius:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags i{font-style:normal;font-size:14px;font-weight:600;background:#e2f2e6;color:#0b4a26;padding:4px 8px;border-radius:5px}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.gifts a{text-decoration:none;border-radius:14px;padding:14px;font-weight:700}.gifts b{display:block;font-size:34px;line-height:1;letter-spacing:-1.5px;margin-bottom:6px}.gifts small{display:block;font-weight:500;font-size:14px;margin-top:2px}
+.steps{list-style:none;margin:0;padding:0}.steps li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #e3e1d8}.steps b{white-space:nowrap;color:#0b6b35}.steps li:first-child b{color:var(--ink)}.steps small{display:block;color:var(--soft);font-size:14px}.steps a{color:inherit;font-weight:700}
+.steps .end{border:0;align-items:center;font-weight:700}.steps .end b{font-size:40px;letter-spacing:-2px;color:var(--ink)}
+.tip{background:var(--flash);border-radius:8px;padding:10px 12px;margin-bottom:8px}

@@ -1,6 +1,6 @@
 import { StrictMode, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { byStore, eur, freshness, live, localDay, matchProduct, search, totals, when, type Feed, type Offer, type Voucher } from './core';
+import { byStore, colors, eur, freshness, live, localDay, matchProduct, search, stack, till, totals, when, type Feed, type Gift, type Offer, type Voucher } from './core';
 import './style.css';
 
 const REMOTE = 'https://raw.githubusercontent.com/je-tu-il/Bonplan/main/public/offers.json';
@@ -29,7 +29,7 @@ const load = async (url: string) => {
 function App() {
   const [feed, setFeed] = useState<Feed | null>(null);
   const [failed, setFailed] = useState(false);
-  const [tab, setTab] = useState<'offres' | 'courses'>('offres');
+  const [tab, setTab] = useState<'cumuls' | 'offres' | 'courses'>('cumuls');
   const [q, setQ] = useState('');
   const [store, setStore] = useState('');
   const [open, setOpen] = useState<Offer | null>(null);
@@ -41,18 +41,31 @@ function App() {
   const [hidden, setHidden] = useStored<string[]>('refusees', []);
   const today = localDay();
 
-  useEffect(() => {
+  const [busy, setBusy] = useState(false);
+  const refresh = () => {
+    setBusy(true);
     // Copie livrée avec l'app d'abord, puis la version du jour si le réseau répond.
     Promise.allSettled([load('./offers.json'), load(REMOTE)]).then(rs => {
       const ok = rs.flatMap(r => r.status === 'fulfilled' ? [r.value] : []);
       ok.sort((a, b) => b.updated.localeCompare(a.updated));
-      ok[0] ? setFeed(ok[0]) : setFailed(true);
+      if (ok[0]) { setFeed(ok[0]); setFailed(false); } else setFailed(true);
+      setBusy(false);
     });
+  };
+  useEffect(() => {
+    refresh();
+    // Au retour dans l'application, on relit la liste du moment
+    let last = Date.now();
+    const back = () => { if (!document.hidden && Date.now() - last > 9e5) { last = Date.now(); refresh(); } };
+    document.addEventListener('visibilitychange', back);
+    return () => document.removeEventListener('visibilitychange', back);
   }, []);
 
   const offers = useMemo(() => feed ? live(feed.offers, hidden, today) : [], [feed, hidden, today]);
   const stores = [...new Set(offers.map(o => o.store).filter(Boolean) as string[])].sort();
   const shown = found ? offers.filter(o => found.ids.includes(o.id)) : search(offers, q, store);
+  const gifts = feed?.gifts || [];
+  const plans = useMemo(() => offers.map(o => ({ o, p: stack(o, offers, feed?.gifts) })).filter(x => x.p.steps.length).sort((a, b) => b.p.percent - a.p.percent), [offers, feed]);
   const mine = offers.filter(o => list.includes(o.id));
   const fresh = feed && freshness(feed.updated);
   const toggle = (id: string) => setList(l => l.includes(id) ? l.filter(x => x !== id) : [...l, id]);
@@ -77,24 +90,35 @@ function App() {
       </div>}
     </header>
     <main>
-      {tab === 'offres' ? <>
+      {tab === 'cumuls' ? <>
+        <div className="lead"><h2>Le même produit, moins cher deux fois</h2><p>Promo, carte, bon et remboursement : on les additionne pour toi.</p></div>
+        {!feed && !failed && <p className="empty">Chargement des offres…</p>}
+        {failed && <p className="empty">Impossible de charger les offres. Vérifie ta connexion puis rouvre l'application.</p>}
+        <ul className="labels">{plans.map(({ o, p }) => <li key={o.id}><button className="plan" onClick={() => setOpen(o)}>
+          <Store o={o} /><span className="title">{o.title}</span>
+          <span className="fall"><s>{eur(p.start)}</s><strong>{eur(p.end)}</strong><em>−{p.percent} %</em></span>
+          <span className="tags">{p.steps.map(x => <i key={x.label}>{x.label} −{eur(x.amount)}</i>)}</span></button></li>)}</ul>
+        {gifts.length > 0 && <section><h2>Sur tout ton caddie</h2><p className="note">Achète une carte cadeau du montant de tes courses juste avant de passer en caisse. L'argent rendu s'ajoute aux promos.</p>
+          <div className="gifts">{gifts.map(g => { const [bg, fg] = colors(g.store); return <a key={g.store} href={g.url} target="_blank" rel="noreferrer" style={{ background: bg, color: fg }}><b>{String(g.rate).replace('.', ',')} %</b>{g.store}<small>{g.where}, avec {g.app}</small></a>; })}</div></section>}
+        {offers.some(o => o.kind === 'rayon') && <section><h2>Sur tout un rayon</h2><ul className="labels">{offers.filter(o => o.kind === 'rayon').map(o => <li key={o.id}><button className="plan" onClick={() => setOpen(o)}><Store o={o} /><span className="title">{o.title}</span><span className="when">{when(o, today)}</span></button></li>)}</ul></section>}
+      </> : tab === 'offres' ? <>
         {found ? <div className="found"><strong>{found.name}</strong><button onClick={() => setFound(null)}>Voir toutes les offres</button></div>
           : stores.length > 1 && <div className="stores">
-            {['', ...stores].map(s => <button key={s} aria-pressed={store === s} onClick={() => setStore(s)}>{s || 'Tous'}</button>)}</div>}
+            {['', ...stores].map(s => <button key={s} aria-pressed={store === s} style={s ? { background: colors(s)[0], color: colors(s)[1] } : undefined} onClick={() => setStore(store === s ? '' : s)}>{s || 'Tous'}</button>)}</div>}
         {!feed && !failed && <p className="empty">Chargement des offres…</p>}
         {failed && <p className="empty">Impossible de charger les offres. Vérifie ta connexion puis rouvre l'application.</p>}
         {feed && !shown.length && !found?.busy && <p className="empty">{found ? 'Aucune offre vérifiée pour ce produit en ce moment.' : 'Aucune offre vérifiée ici en ce moment.'}</p>}
         <ul className="labels">{shown.map(o => <li key={o.id}><Label o={o} today={today} on={list.includes(o.id)} open={() => setOpen(o)} toggle={() => toggle(o.id)} /></li>)}</ul>
-      </> : <Shopping mine={mine} done={done} setDone={setDone} open={setOpen} back={() => setTab('offres')} />}
+      </> : <Shopping mine={mine} done={done} setDone={setDone} open={setOpen} gifts={gifts} back={() => setTab('cumuls')} />}
     </main>
     <nav>
+      <button aria-current={tab === 'cumuls'} onClick={() => setTab('cumuls')}>Cumuls</button>
       <button aria-current={tab === 'offres'} onClick={() => setTab('offres')}>Offres</button>
       <button aria-current={tab === 'courses'} onClick={() => setTab('courses')}>Mes courses{mine.length > 0 && <b>{mine.length}</b>}</button>
     </nav>
     {open && <Sheet close={() => setOpen(null)}>
-      <p className="where">{open.store || open.brand}</p><h2>{open.title}</h2>
-      <Price o={open} />
-      {open.card > 0 && <p>Tu paies {eur((open.price || 0) + open.card)} en caisse. {eur(open.card)} reviennent sur ta carte de fidélité.</p>}
+      <Store o={open} /><h2>{open.title}</h2>
+      <Plan o={open} offers={offers} gifts={gifts} />
       <p className="note">{when(open, today)}. Trouvé sur {feed!.sources.find(s => s.id === open.source)?.name}, publié le {new Date(open.published).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}.</p>
       <button className="main" onClick={() => { toggle(open.id); setOpen(null); }}>{list.includes(open.id) ? 'Retirer de mes courses' : 'Ajouter à mes courses'}</button>
       <a className="second" href={open.url} target="_blank" rel="noreferrer">Voir les conditions</a>
@@ -105,28 +129,41 @@ function App() {
       <p>Une offre expirée, épuisée, sans prix ou trop ancienne n'est jamais affichée.</p>
       {feed.sources.map(s => <div className="source" key={s.id}><strong>{s.name}</strong>
         <span>{s.ok ? `${s.kept} gardées sur ${s.read} lues` : 'Lecture impossible'}</span></div>)}
-      <p className="note">Dernier contrôle : {new Date(feed.updated).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })}. Le magasin peut encore modifier ou arrêter une offre.</p>
+      <button className="second" disabled={busy} onClick={refresh}>{busy ? 'Lecture en cours…' : 'Actualiser maintenant'}</button>
+      <p className="note">Relevé quatre fois par jour. Dernier contrôle : {new Date(feed.updated).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })}. Le magasin peut encore modifier ou arrêter une offre.</p>
     </Sheet>}
     {scan && <Scanner close={() => setScan(false)} got={scanned} />}
   </>;
 }
 
+const Store = ({ o }: { o: Offer }) => { const [bg, fg] = colors(o.store); return <span className="store" style={{ background: bg, color: fg }}>{o.store || o.brand || 'Toutes enseignes'}</span>; };
+/* Le prix descend marche après marche */
+function Plan({ o, offers, gifts }: { o: Offer; offers: Offer[]; gifts: Gift[] }) {
+  const p = stack(o, offers, gifts);
+  if (o.kind === 'rayon') return <p>Avantage valable sur plusieurs produits. Le détail et la liste sont dans les conditions.</p>;
+  if (!p.steps.length) return <><Price o={o} />{o.kind === 'bon' && o.app && <p>{o.app}.</p>}</>;
+  return <><ol className="steps">
+    <li><span>Prix en caisse</span><b>{eur(p.start)}</b></li>
+    {p.steps.map(x => <li key={x.label}><span><a href={x.url} target="_blank" rel="noreferrer">{x.label}</a><small>{x.how}{x.sure ? '' : '. À vérifier'}</small></span><b>−{eur(x.amount)}</b></li>)}
+    <li className="end"><span>Te revient à</span><b>{eur(p.end)}</b></li></ol>
+    {p.steps.some(x => !x.sure) && <p className="note">« À vérifier » : rapprochement fait par Bonplan. Lis les conditions du bon, certaines marques refusent le cumul.</p>}</>;
+}
 const Price = ({ o }: { o: Offer }) => {
   const [a, b] = (o.kind === 'bon' ? o.off : o.price || 0).toFixed(2).split('.');
   return <div className={'price ' + o.kind} aria-label={(o.kind === 'bon' ? 'Moins ' : '') + eur(o.kind === 'bon' ? o.off : o.price || 0)}>
     {o.kind === 'bon' && '−'}{a}<sup>€{b}</sup></div>;
 };
 function Label({ o, today, on, open, toggle }: { o: Offer; today: string; on: boolean; open: () => void; toggle: () => void }) {
-  return <article className="label">
+  return <article className="label" style={{ borderColor: colors(o.store)[0] }}>
     <button className="body" onClick={open}>
-      <span className="where">{o.store || o.brand}</span><span className="title">{o.title}</span>
+      <Store o={o} /><span className="title">{o.title}</span>
       <span className="when">{when(o, today)}</span></button>
-    <div className="side"><Price o={o} />{o.card > 0 && <span className="card">avec la carte</span>}
+    <div className="side">{o.kind !== 'rayon' && <Price o={o} />}{till(o) > (o.price || 0) && <span className="card">après retour</span>}
       <button className="add" aria-pressed={on} aria-label={on ? 'Retirer de mes courses' : 'Ajouter à mes courses'} onClick={toggle}>{on ? 'Ajouté' : 'Ajouter'}</button></div>
   </article>;
 }
 
-function Shopping({ mine, done, setDone, open, back }: { mine: Offer[]; done: string[]; setDone: (d: string[]) => void; open: (o: Offer) => void; back: () => void }) {
+function Shopping({ mine, gifts, done, setDone, open, back }: { mine: Offer[]; gifts: Gift[]; done: string[]; setDone: (d: string[]) => void; open: (o: Offer) => void; back: () => void }) {
   const [vouchers, setVouchers] = useStored<Voucher[]>('bons', []);
   const [show, setShow] = useState<Voucher | null>(null);
   const [draft, setDraft] = useState<Voucher | null>(null);
@@ -140,10 +177,10 @@ function Shopping({ mine, done, setDone, open, back }: { mine: Offer[]; done: st
   return <>
     {mine.length ? <>
       <div className="total"><span>À payer en caisse</span><strong>{eur(t.till)}</strong>
-        {t.card > 0 && <em>puis {eur(t.card)} de retour sur ta carte</em>}{t.off > 0 && <em>avant {eur(t.off)} de bons</em>}</div>
-      {byStore(mine).map(([s, os]) => <section key={s}><h2>{s}</h2><ul className="list">{os.map(o => <li key={o.id}>
+        {t.card > 0 && <em>puis {eur(t.card)} de retour sur ta carte ou en bons</em>}{t.odr > 0 && <em>puis {eur(t.odr)} remboursés avec le ticket</em>}{t.off > 0 && <em>avant {eur(t.off)} de bons</em>}</div>
+      {byStore(mine).map(([s, os]) => <section key={s}><h2><Store o={os[0]} /></h2>{gifts.filter(g => g.store === s).map(g => <p className="tip" key={g.app}>Paie avec une carte cadeau {g.app} : <b>{eur(totals(os).till * g.rate / 100)}</b> rendus.</p>)}<ul className="list">{os.map(o => <li key={o.id}>
         <label><input type="checkbox" checked={done.includes(o.id)} onChange={() => setDone(done.includes(o.id) ? done.filter(x => x !== o.id) : [...done, o.id])} /><span>{o.title}</span></label>
-        <button onClick={() => open(o)}>{o.kind === 'bon' ? '−' + eur(o.off) : eur((o.price || 0) + o.card)}</button></li>)}</ul></section>)}
+        <button onClick={() => open(o)}>{o.kind === 'bon' ? '−' + eur(o.off) : eur(till(o))}</button></li>)}</ul></section>)}
     </> : <div className="empty"><p>Ajoute des offres, elles se rangent ici par magasin.</p><button className="main" onClick={back}>Voir les offres</button></div>}
 
     <section><h2>Mes bons à montrer en caisse</h2>

@@ -1,9 +1,10 @@
 export type Offer = {
-  id: string; source: string; kind: 'promo' | 'bon'; store: string | null; brand: string; title: string;
-  price: number | null; card: number; off: number; published: string; from: string | null; until: string | null; url: string;
+  id: string; source: string; kind: 'promo' | 'bon' | 'rayon'; store: string | null; brand: string; title: string;
+  price: number | null; card: number; voucher?: number; odr?: number; app?: string | null; drive?: boolean; off: number; published: string; from: string | null; until: string | null; url: string;
 };
 export type Source = { id: string; name: string; ok: boolean; read: number; kept: number; rejected: Record<string, number>; failed: number };
-export type Feed = { updated: string; sources: Source[]; offers: Offer[] };
+export type Feed = { updated: string; sources: Source[]; gifts?: Gift[]; offers: Offer[] };
+export type Gift = { store: string; rate: number; app: string; where: string; url: string };
 export type Voucher = { id: string; name: string; until: string; image: string };
 
 export const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -37,9 +38,37 @@ export function freshness(updated: string, now = Date.now()) {
 // Le prix annoncé tient compte de la carte : en caisse, on avance prix + part carte.
 export function totals(offers: Offer[]) {
   const sum = (f: (o: Offer) => number) => Math.round(offers.reduce((s, o) => s + f(o), 0) * 100) / 100;
-  const card = sum(o => o.card), off = sum(o => o.off), net = sum(o => o.price || 0);
-  return { till: Math.round((net + card) * 100) / 100, card, off };
+  return { till: sum(till), card: sum(o => o.card + (o.voucher || 0)), odr: sum(o => o.odr || 0), off: sum(o => o.off) };
 }
+export const till = (o: Offer) => cents((o.price || 0) + o.card + (o.voucher || 0) + (o.odr || 0));
+const cents = (n: number) => Math.round(n * 100) / 100;
+
+/* Le cumul : chaque avantage est d'une nature différente, c'est ce qui permet de les additionner.
+   sûr = annoncé par l'offre elle-même ; à vérifier = notre rapprochement, soumis aux conditions du bon. */
+export type Step = { label: string; how: string; amount: number; sure: boolean; url: string };
+export function stack(o: Offer, offers: Offer[], gifts: Gift[] = []) {
+  const start = till(o), steps: Step[] = [];
+  const add = (label: string, how: string, amount: number, sure: boolean, url: string) => { if (amount >= .01) steps.push({ label, how, amount: cents(amount), sure, url }); };
+  if (o.kind !== 'promo' || !start) return { start: 0, steps, end: 0, saved: 0, percent: 0 };
+  const words = ` ${plain(o.title).replace(/[^a-z0-9]+/g, ' ')} `;
+  const bon = offers.filter(b => b.kind === 'bon' && b.brand.length > 2 && b.off < start && b.brand.split(',').some(x => x.trim().length > 2 && words.includes(` ${plain(x).replace(/[^a-z0-9]+/g, ' ').trim()} `))).sort((a, b) => b.off - a.off)[0];
+  if (bon) add('Bon de la marque', `${bon.brand}, à donner en caisse`, bon.off, false, bon.url);
+  const paid = start - (bon?.off || 0), gift = gifts.find(g => g.store === o.store && !(o.drive && g.where === 'en magasin'));
+  if (gift) add('Carte cadeau', `Achetée sur ${gift.app}, ${String(gift.rate).replace('.', ',')} % rendus`, paid * gift.rate / 100, false, gift.url);
+  add('Carte de fidélité', `Crédité sur ta carte ${o.store}`, o.card, true, o.url);
+  add("Bon d'achat", `Remis par ${o.store}, pour la prochaine fois`, o.voucher || 0, true, o.url);
+  add('Remboursement', o.app ? `Photo du ticket sur ${o.app}` : 'Photo du ticket après la caisse', o.odr || 0, true, o.url);
+  const saved = cents(steps.reduce((s, x) => s + x.amount, 0));
+  return { start, steps, saved, end: Math.max(0, cents(start - saved)), percent: Math.round(saved / start * 100) };
+}
+
+/* Une couleur par enseigne : fond, et texte lisible dessus */
+const COLORS: Record<string, [string, string]> = {
+  Carrefour: ['#1249a8', '#fff'], 'E.Leclerc': ['#f08300', '#1c1200'], 'Intermarché': ['#d3141c', '#fff'], Auchan: ['#00694b', '#fff'],
+  Lidl: ['#ffe000', '#0a2f7a'], Aldi: ['#0b2a5b', '#fff'], Netto: ['#ffc600', '#5a0a0a'], Monoprix: ['#8a1538', '#fff'], Casino: ['#5b2d82', '#fff'],
+  'Magasins U': ['#0a7ec2', '#fff'], Cora: ['#b5121b', '#fff'], Franprix: ['#e4572e', '#1d0a04'], Picard: ['#1c86c7', '#fff'], Action: ['#007fae', '#fff'], 'Grand Frais': ['#3f7d20', '#fff'],
+};
+export const colors = (store: string | null) => store ? COLORS[store] || ['#33403a', '#fff'] : ['#b3125a', '#fff'];
 export const byStore = (offers: Offer[]) => {
   const m = new Map<string, Offer[]>();
   for (const o of offers) { const k = o.store || 'Tous les magasins'; m.set(k, [...(m.get(k) || []), o]); }
