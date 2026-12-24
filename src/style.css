@@ -73,3 +73,4 @@ dialog::backdrop{background:#0b1a12a8}
 .steps{list-style:none;margin:0;padding:0}.steps li{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #e3e1d8}.steps b{white-space:nowrap;color:#0b6b35}.steps li:first-child b{color:var(--ink)}.steps small{display:block;color:var(--soft);font-size:14px}.steps a{color:inherit;font-weight:700}
 .steps .end{border:0;align-items:center;font-weight:700}.steps .end b{font-size:40px;letter-spacing:-2px;color:var(--ink)}
 .tip{background:var(--flash);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.others{margin:14px 0;padding:14px;border-radius:14px;background:#f1efe6}.others b{display:block;margin-bottom:4px}.others a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;min-height:44px;color:inherit;border-top:1px solid #dedbd0;text-decoration:none}.others em{font-style:normal;font-weight:800;color:#0b6b35;white-space:nowrap}

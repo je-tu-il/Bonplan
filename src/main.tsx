@@ -140,12 +140,15 @@ const Store = ({ o }: { o: Offer }) => { const [bg, fg] = colors(o.store); retur
 /* Le prix descend marche après marche */
 function Plan({ o, offers, gifts }: { o: Offer; offers: Offer[]; gifts: Gift[] }) {
   const p = stack(o, offers, gifts);
-  if (o.kind === 'rayon') return <p>Avantage valable sur plusieurs produits. Le détail et la liste sont dans les conditions.</p>;
+  const others = (o.extras || []).filter(x => !p.steps.some(s => s.url === x.url));
+  if (o.kind === 'rayon') return <><p>Avantage valable sur plusieurs produits. Le détail et la liste sont dans les conditions.</p>
+    {others.length > 0 && <div className="others"><b>Ces applis remboursent en plus</b>{others.map((x, i) => <a key={i} href={x.url} target="_blank" rel="noreferrer"><span>{x.app}</span><em>{x.amount ? '−' + eur(x.amount) : `−${x.percent} %`}</em></a>)}</div>}</>;
   if (!p.steps.length) return <><Price o={o} />{o.kind === 'bon' && o.app && <p>{o.app}.</p>}</>;
   return <><ol className="steps">
     <li><span>Prix en caisse</span><b>{eur(p.start)}</b></li>
     {p.steps.map(x => <li key={x.label}><span><a href={x.url} target="_blank" rel="noreferrer">{x.label}</a><small>{x.how}{x.sure ? '' : '. À vérifier'}</small></span><b>−{eur(x.amount)}</b></li>)}
     <li className="end"><span>Te revient à</span><b>{eur(p.end)}</b></li></ol>
+    {others.length > 0 && <div className="others"><b>Aussi proposé, à choisir à la place</b>{others.map((x, i) => <a key={i} href={x.url} target="_blank" rel="noreferrer"><span>{x.app}</span><em>{x.amount ? '−' + eur(x.amount) : `−${x.percent} %`}{x.per > 1 ? ` pour ${x.per}` : ''}</em></a>)}</div>}
     {p.steps.some(x => !x.sure) && <p className="note">« À vérifier » : rapprochement fait par Bonplan. Lis les conditions du bon, certaines marques refusent le cumul.</p>}</>;
 }
 const Price = ({ o }: { o: Offer }) => {

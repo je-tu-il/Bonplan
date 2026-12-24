@@ -6,3 +6,10 @@
 [À FAIRE] Inscription éditeur Effinity pour Coupon Network, accord Shopmium.
 
 [FAIT 2026-12-24] Onglet Cumuls (promo + carte + bon + carte cadeau + remboursement), une couleur par enseigne, relevé quatre fois par jour.
+
+=== Modifications (2026-12-24, soir) ===
+- Les promos des autres applications arrivent dans l'onglet Cumuls : Shopmium, Coupon Network, FidMe, 10pourcent, La Belle Adresse, Envie de Bien Manger... On est passé de quelques cumuls à 66.
+- Elles sont lues sur Anti-Crise, qui les recense produit par produit et autorise la lecture de ses pages. Chaque ligne ouvre la fiche de l'offre.
+- Un seul bon et un seul remboursement comptés par produit, jamais deux du même organisateur. Les autres sont listés en dessous, "à choisir à la place".
+- Cartes cadeaux remboursées : meilleur taux entre Poulpeo, eBuyClub et iGraal.
+- Avant un lancement public : demander l'accord d'Anti-Crise.

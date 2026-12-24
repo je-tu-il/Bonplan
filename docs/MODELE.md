@@ -7,12 +7,14 @@
 | Dealabs | Flux RSS public | 150 annonces lues, une douzaine gardées |
 | Ma Vie en Couleurs | Page publique, autorisée par son robots.txt | 36 lignes lues, 0 gardée : 21 expirées depuis le 30/11 mais encore affichées par le site, 15 épuisées |
 | Envie de Bien Manger | Page publique, autorisée par son robots.txt | 9 bons lisibles sur 27, imprimables ou remboursés (24/12/2026) |
+| Anti-Crise | Liste et fiches publiques, autorisées par son robots.txt (sauf ses flux) | 105 offres lues, 95 gardées. Chaque fiche dit ce que Shopmium, Coupon Network, FidMe, 10pourcent, La Belle Adresse, Envie de Bien Manger ajoutent sur le produit (24/12/2026) |
+| eBuyClub, iGraal | Pages publiques des cartes cadeaux | Meilleur taux gardé par enseigne : Carrefour 4 %, Monoprix 3,5 %, Auchan 3 % (24/12/2026) |
 | Poulpeo | Page d'accueil publique, autorisée | Cashback sur cartes cadeaux : Carrefour 3,6 %, Auchan 3 %, Intermarché 2,5 % (24/12/2026) |
 | Open Food Facts | API ouverte | Reconnaît un produit scanné |
 
 ## Ce qui ne peut pas être aspiré
 
-- **Shopmium** : son robots.txt interdit la lecture automatique des offres. Il faut un accord.
+- **Shopmium en direct** : son robots.txt interdit la lecture automatique des offres. Ses remboursements arrivent quand même dans Bonplan par les fiches Anti-Crise, produit par produit.
 - **Coupon Network** : les offres n'apparaissent qu'après chargement dans leur application. Il faut passer par leur programme d'affiliation (lien « Devenez affilié » du site, géré par Effinity).
 - **Envie de Plus** : page autorisée, mais offres chargées après connexion.
 - **FidMarques** : pas d'offres publiques.
@@ -64,7 +66,7 @@ Exemple à vérifier avec de vrais chiffres : 10 000 utilisateurs actifs × 2 of
 
 ## Avant un lancement public
 
-- Demander l'accord écrit de Dealabs et de Ma Vie en Couleurs : réutiliser une partie importante de leur base sans accord est risqué en droit français, même si la lecture est techniquement ouverte.
+- Demander l'accord écrit d'Anti-Crise en premier (c'est la source la plus riche), puis de Dealabs et de Ma Vie en Couleurs : réutiliser une partie importante de leur base sans accord est risqué en droit français, même si la lecture est techniquement ouverte.
 - Signaler clairement les offres rémunérées.
 
 ## Première démarche conseillée

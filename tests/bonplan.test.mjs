@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dealabs, enviedebienmanger, mavieencouleurs, poulpeo, returns, verify, dates, storeName } from '../collect/sources.mjs';
+import { anticriseFiche, anticriseListe, bestGifts, dealabs, ebuyclub, enviedebienmanger, igraal, mavieencouleurs, poulpeo, returns, verify, dates, storeName } from '../collect/sources.mjs';
 import { live, stack, totals, when, freshness, matchProduct, search } from '../src/core.ts';
 
 const NOW = '2026-12-23T08:00:00.000Z';
@@ -57,4 +57,28 @@ test('rayon entier, bons des marques et cartes cadeaux', () => {
   assert.deepEqual([e.id, e.brand, e.off, e.app], ['edbm-27', 'La Laitière', .4, 'Imprimer ou se faire rembourser']);
   const offer = (n, r, t = 'giftcard-cashback') => `<div data-offer-id="1" data-validity="instore" data-sort-cashback="${r}" data-sort-name="${n}" data-offer-type="${t}" >`;
   assert.deepEqual(poulpeo(offer('Carrefour', '3') + offer('Carrefour', '3.6') + offer('Zara', '5') + offer('Auchan', '9', 'cashback')).map(g => [g.store, g.rate]), [['Carrefour', 3.6]]);
+});
+test('Anti-Crise : magasin, dates et promos des autres applications', () => {
+  const cell = (slug, title, brand, end) => `<div class="catalogue-item col new"> <a href="https://anti-crise.fr/les-bons-plans-courses/${slug}/" class="info"><img title="${title}"/></a><h6><strong>${brand}</strong><div class="offer-date">${end}</div></h6></div>`;
+  const list = anticriseListe('<div id="all-catalogue">' + cell('roquefort', 'Roquefort SOCIETE chez Leclerc (22/12 &#8211; 02/01)', 'SOCIETE', 'Fin le 02/01/2027')
+    + cell('bieres', 'Intermarché E-Coupon : 20% en Avantage Carte sur le Fromage (28/12 – 03/01)', 'Multi', 'Fin le 03/01/2027') + cell('kleenex', 'Mouchoirs Kleenex (partout)', 'Kleenex', ''), NOW);
+  assert.deepEqual(list.map(i => [i.store, i.title, i.from, i.until]), [['E.Leclerc', 'Roquefort SOCIETE', '2026-12-22', '2027-01-02'], ['Intermarché', '20% en Avantage Carte sur le Fromage', '2026-12-28', '2027-01-03'], [null, 'Mouchoirs Kleenex', null, null]]);
+  const row = (n, v, a = '') => `<h4 class="title"> ${n}: </h4> <div class="div_info"> <h4>${v}</h4>${a}</div>`;
+  const page = row('Produit', '2 Roqueforts') + row('Promotion ', 'Remise fidélité - "60% sur le 2ème"') + row('Prix du produit', '4.98€ avant remise - <span>3.49€ après remise</span>')
+    + row('Bon de réduction à imprimer sur Envie de Bien Manger', '0.80€ de réduction pour l’achat de 1 produit', '<a href="https://anti-crise.fr/bon">x</a>') + row('Bon de réduction en magasin', '0.60€ de réduction pour l’achat de 1 produit')
+    + row('Offre de remboursement sur PC sur EDBM (Remb)', '0.80€ de remboursement pour l’achat de 1 produit') + row('Offre de remboursement sur Application sur 10pourcent', '10% de remboursement pour l’achat de 2 produits') + row('Offre de remboursement sur Application sur FidMe', '3.00€ de remboursement pour l’achat de 3 produits');
+  const o = anticriseFiche(page, list[0], NOW);
+  assert.deepEqual([o.kind, o.title, o.price, o.card, o.extras.length], ['promo', '2 Roqueforts SOCIETE', 3.49, 1.49, 5]);
+  assert.deepEqual(o.extras.map(x => x.app), ['Envie de Bien Manger', 'Bon à prendre en magasin', 'Envie de Bien Manger', '10pourcent', 'FidMe']);
+  const p = stack(o, [o]);
+  // Bon et remboursement ne viennent jamais du même organisateur ; une offre pour 3 produits ne compte pas quand on en achète 2.
+  assert.deepEqual(p.steps.map(s => [s.label, s.amount]), [['Bon de réduction', .8], ['Carte de fidélité', 1.49], ['Remboursement', .5]]);
+  assert.equal(p.end, 2.19);
+  assert.equal(verify([o, anticriseFiche('', list[1], NOW)], NOW).kept.length, 2);
+  assert.equal(anticriseListe('page changée', NOW).length, 0);
+});
+test('cartes cadeaux : meilleur taux par enseigne', () => {
+  const e = ebuyclub("<span>CASHBACK EN BON D&#x27;ACHAT<!-- --> <!-- -->MONOPRIX MAGASINS</span></a><span>CASHBACK EN BON D&#x27;ACHAT</span><span></span><div>3,5<!-- -->%</div>");
+  const i = igraal('{\\"name\\":\\"Carrefour Courses\\",\\"logo\\":\\"/a.jpg\\",\\"activeVouchersCount\\":10,\\"activeGiftCard\\":{\\"userCashbackPercentValue\\":4,');
+  assert.deepEqual(bestGifts([...e, ...i, { store: 'Carrefour', rate: 3.6 }]).map(g => [g.store, g.rate]), [['Carrefour', 4], ['Monoprix', 3.5]]);
 });
