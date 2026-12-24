@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:38:05.340Z",
+ "updated": "2026-12-24T20:40:43.790Z",
  "sources": [
   {
    "id": "dealabs",
@@ -20,14 +20,11 @@
   {
    "id": "mavieencouleurs",
    "name": "Ma Vie en Couleurs",
-   "ok": true,
-   "read": 36,
+   "ok": false,
+   "read": 0,
    "kept": 0,
-   "rejected": {
-    "épuisée": 15,
-    "expirée": 21
-   },
-   "failed": 0
+   "rejected": {},
+   "failed": 3
   },
   {
    "id": "edbm",
@@ -53,11 +50,11 @@
   {
    "id": "poulpeo",
    "name": "Poulpeo, cartes cadeaux",
-   "ok": true,
-   "read": 3,
-   "kept": 3,
+   "ok": false,
+   "read": 0,
+   "kept": 0,
    "rejected": {},
-   "failed": 0
+   "failed": 1
   },
   {
    "id": "ebuyclub",
@@ -71,20 +68,20 @@
   {
    "id": "igraal",
    "name": "iGraal, cartes cadeaux",
-   "ok": true,
-   "read": 2,
-   "kept": 2,
+   "ok": false,
+   "read": 0,
+   "kept": 0,
    "rejected": {},
-   "failed": 0
+   "failed": 1
   }
  ],
  "gifts": [
   {
    "store": "Carrefour",
-   "rate": 4,
-   "app": "iGraal",
-   "where": "selon les conditions",
-   "url": "https://fr.igraal.com/bon-achat"
+   "rate": 3.6,
+   "app": "eBuyClub",
+   "where": "en magasin",
+   "url": "https://www.ebuyclub.com/bons-d-achat"
   },
   {
    "store": "Monoprix",
@@ -96,16 +93,16 @@
   {
    "store": "Auchan",
    "rate": 3,
-   "app": "Poulpeo",
-   "where": "en magasin et en ligne",
-   "url": "https://www.poulpeo.com/"
+   "app": "eBuyClub",
+   "where": "en magasin",
+   "url": "https://www.ebuyclub.com/bons-d-achat"
   },
   {
    "store": "Intermarché",
    "rate": 2.5,
-   "app": "Poulpeo",
+   "app": "eBuyClub",
    "where": "en magasin",
-   "url": "https://www.poulpeo.com/"
+   "url": "https://www.ebuyclub.com/bons-d-achat"
   },
   {
    "store": "Netto",
@@ -3437,7 +3434,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.5,
-   "published": "2026-12-24T16:38:05.340Z",
+   "published": "2026-12-24T20:40:43.790Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3455,7 +3452,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.5,
-   "published": "2026-12-24T16:38:05.340Z",
+   "published": "2026-12-24T20:40:43.790Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3473,7 +3470,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.4,
-   "published": "2026-12-24T16:38:05.340Z",
+   "published": "2026-12-24T20:40:43.790Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3491,7 +3488,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.3,
-   "published": "2026-12-24T16:38:05.340Z",
+   "published": "2026-12-24T20:40:43.790Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3509,7 +3506,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 1.5,
-   "published": "2026-12-24T16:38:05.340Z",
+   "published": "2026-12-24T20:40:43.790Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3527,7 +3524,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 1.5,
-   "published": "2026-12-24T16:38:05.340Z",
+   "published": "2026-12-24T20:40:43.790Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3545,7 +3542,7 @@
    "odr": 0,
    "app": "À imprimer",
    "off": 2.5,
-   "published": "2026-12-24T16:38:05.340Z",
+   "published": "2026-12-24T20:40:43.790Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3563,7 +3560,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.8,
-   "published": "2026-12-24T16:38:05.340Z",
+   "published": "2026-12-24T20:40:43.790Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3581,7 +3578,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.6,
-   "published": "2026-12-24T16:38:05.340Z",
+   "published": "2026-12-24T20:40:43.790Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
