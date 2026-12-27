@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-27T11:50:22.625Z",
+ "updated": "2026-12-27T19:50:24.088Z",
  "sources": [
   {
    "id": "dealabs",
    "name": "Dealabs",
    "ok": true,
    "read": 300,
-   "kept": 28,
+   "kept": 30,
    "rejected": {
-    "pas un supermarché": 218,
-    "en double": 5,
+    "pas un supermarché": 217,
+    "en double": 4,
     "une seule ville": 8,
     "trop ancienne sans date de fin": 37,
     "expirée": 2,
@@ -113,6 +113,63 @@
   }
  ],
  "offers": [
+  {
+   "id": "dealabs-3493912",
+   "source": "dealabs",
+   "kind": "rayon",
+   "store": "Carrefour",
+   "brand": "",
+   "title": "10€ offerts en bon d'achat par tranche de 30€ sur les champagnes et effervescents (jusqu'à 30€ offerts)",
+   "price": null,
+   "drive": false,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2026-12-27T19:11:29.000Z",
+   "url": "https://www.dealabs.com/bons-plans/10eur-offerts-en-bon-dachat-par-tranche-de-30eur-sur-les-champagnes-et-effervescents-jusqua-30eur-offerts-3493912",
+   "from": null,
+   "until": null
+  },
+  {
+   "id": "dealabs-3493798",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "Carrefour",
+   "brand": "",
+   "title": "Bouteille de Lessive liquide Ariel Original - de 1.35L",
+   "price": 2.6,
+   "drive": false,
+   "card": 10.39,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2026-12-27T13:55:44.000Z",
+   "url": "https://www.dealabs.com/bons-plans/des-25eur-dachats-lessive-liquide-ariel-original-la-bouteille-de-135l-via-1039-cagnotte-fidelite-3493798",
+   "from": null,
+   "until": null
+  },
+  {
+   "id": "dealabs-3493791",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "Carrefour",
+   "brand": "",
+   "title": "Lessive Ariel Pods 4 en 1, Touch of Lenor - Pack de 26 capsules",
+   "price": 3.07,
+   "drive": false,
+   "card": 12.28,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2026-12-27T13:46:07.000Z",
+   "url": "https://www.dealabs.com/bons-plans/lessive-ariel-pods-4-en-1-touch-of-lenor-pack-de-26-capsules-via-1228eur-cagnotte-fidelite-3493791",
+   "from": null,
+   "until": null
+  },
   {
    "id": "dealabs-3493683",
    "source": "dealabs",
@@ -428,7 +485,7 @@
    ],
    "promo": "Remise immédiate - \"40% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-intermarche-e-coupon-30-en-avantage-carte-sur-lentretien-de-la-maison-28-12-03-01",
@@ -450,7 +507,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"30%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-intermarche-e-coupon-20-en-avantage-carte-sur-le-fromage-28-12-03-01",
@@ -472,7 +529,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"20% dès 10€\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-intermarche-jusqua-100-en-2-bons-sur-le-rayon-soin-du-linge-29-12-03-01",
@@ -494,7 +551,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"100%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-maison-verte-chez-intermarche-29-12-10-01",
@@ -525,7 +582,7 @@
    ],
    "promo": "Remise immédiate - \"40%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-x-tra-express-chez-intermarche-29-12-10-01",
@@ -556,7 +613,7 @@
    ],
    "promo": "Remise immédiate - \"40% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-mir-chez-intermarche-29-12-10-01-2",
@@ -587,7 +644,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-mir-chez-netto-29-12-11-01",
@@ -618,7 +675,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-market-50-en-bons-dachat-des-10e-dachats-sur-les-cafes-thes-02-01-04-01-2",
@@ -640,7 +697,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"50% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-market-50-en-bon-dachat-des-10e-dachat-sur-les-surgeles-02-01-04-01",
@@ -662,7 +719,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"50% dès 10€\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-market-10e-en-bon-dachat-par-tranche-de-30e-sur-les-champagnes-effervescents-29-",
@@ -684,7 +741,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"10€\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-le-fouette-societe-chez-monoprix-02-01-17-01",
@@ -723,7 +780,7 @@
    ],
    "promo": "Remise immédiate - \"30% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-croquettes-chiens-friskies-chez-monoprix-02-01-17-01",
@@ -762,7 +819,7 @@
    ],
    "promo": "Remise fidélité - \"34% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-maxi-discs-excellence-le-chat-chez-leclerc-26-12-2026-09-01-2027",
@@ -801,7 +858,7 @@
    ],
    "promo": "Remise immédiate - \"40% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-capsules-evasion-x-tra-chez-leclerc-26-12-2026-09-01-2027",
@@ -840,7 +897,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-spray-detachant-k2r-chez-leclerc-26-12-2026-09-01-2027",
@@ -879,7 +936,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-creme-st-hubert-chez-leclerc-22-12-2026-02-01-2027",
@@ -926,7 +983,7 @@
    ],
    "promo": "Remise immédiate - \"30% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-roquefort-douceur-societe-chez-leclerc-22-12-2026-02-01-2027",
@@ -973,7 +1030,7 @@
    ],
    "promo": "Remise immédiate - \"60% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-leclerc-lessive-mir-gratuite-26-12-09-01",
@@ -1012,7 +1069,7 @@
    ],
    "promo": "Remise fidélité - \"70%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-leclerc-lessive-maison-verte-gratuite-26-12-09-01",
@@ -1067,7 +1124,7 @@
    ],
    "promo": "Remise immédiate - \"40%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-50-en-bons-dachat-des-10e-sur-les-fromages-02-01-04-01",
@@ -1089,7 +1146,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"50% en 2 bons\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-80-sur-couches-culottes-pampers-economy-pack-02-01-18-01",
@@ -1111,7 +1168,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"80%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-cycle-court-dr-beckmann-chez-carrefour-market-29-12-10-01",
@@ -1133,7 +1190,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"70%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-market-80-sur-ariel-lenor-dash-29-12-10-01",
@@ -1155,7 +1212,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"80%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-50-en-cagnottage-sur-renova-02-01-18-01",
@@ -1186,7 +1243,7 @@
    ],
    "promo": "Remise fidélité - \"50%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-market-70-sur-la-lessive-skip-29-12-10-01",
@@ -1217,7 +1274,7 @@
    ],
    "promo": "Remise fidélité - \"70%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-70-sur-always-head-shoulders-herbal-essences-29-12-11-01",
@@ -1256,7 +1313,7 @@
    ],
    "promo": "Remise fidélité - \"70%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-mir-chez-carrefour-market-29-12-2026-10-01-2027",
@@ -1287,7 +1344,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-express-x-tra-chez-carrefour-market-29-12-2026-10-01-2027",
@@ -1318,7 +1375,7 @@
    ],
    "promo": "Remise immédiate - \"40%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-market-70-sur-la-lessive-liquide-le-chat-29-12-10-01",
@@ -1357,7 +1414,7 @@
    ],
    "promo": "Remise fidélité - \"70%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-intermarche-e-coupon-20-en-avantage-carte-sur-les-galettes-et-couronnes-des-rois-21-12-27-",
@@ -1379,7 +1436,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"20%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-intermarche-e-coupon-20-en-avantage-carte-sur-le-rayon-chips-et-biscuits-aperitifs-21-12-2",
@@ -1401,7 +1458,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"20%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-sauce-pizza-cirio-chez-intermarche-22-12-31-12",
@@ -1440,7 +1497,7 @@
    ],
    "promo": "Remise immédiate - \"68% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-boisson-au-pamplemousse-schweppes-chez-intermarche-22-12-31-12",
@@ -1487,7 +1544,7 @@
    ],
    "promo": "Remise immédiate - \"50% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-mir-chez-auchan-26-12-05-01",
@@ -1518,7 +1575,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-mir-chez-auchan-supermarche-26-12-09-01",
@@ -1549,7 +1606,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-excellence-le-chat-chez-auchan-26-12-2026-05-01-2027",
@@ -1580,7 +1637,7 @@
    ],
    "promo": "Remise immédiate - \"40% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-maison-verte-chez-auchan-26-12-2026-05-01-2027",
@@ -1611,7 +1668,7 @@
    ],
    "promo": "Remise immédiate - \"40%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-express-x-tra-chez-auchan-26-12-2026-05-01-2027",
@@ -1642,7 +1699,7 @@
    ],
    "promo": "Remise immédiate - \"40% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-excellence-le-chat-chez-auchan-supermarche-26-12-2026-09-01-2027",
@@ -1673,7 +1730,7 @@
    ],
    "promo": "Remise immédiate - \"40% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-auchan-70-cagnottes-sur-la-lessive-liquide-skip-26-12-11-01",
@@ -1704,7 +1761,7 @@
    ],
    "promo": "Remise fidélité - \"70%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-creme-supreme-schwarzkopf-chez-auchan-26-12-2026-10-01-2027",
@@ -1743,7 +1800,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-liquide-vaisselle-mir-chez-netto-22-12-31-12",
@@ -1782,7 +1839,7 @@
    ],
    "promo": "Remise immédiate - \"68% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-dentifrice-colgate-chez-leclerc-15-12-2026-27-12-2026",
@@ -1821,7 +1878,7 @@
    ],
    "promo": "Remise fidélité - \"40%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-gel-deboucheur-canard-chez-carrefour-22-12-04-01",
@@ -1852,7 +1909,7 @@
    ],
    "promo": "Remise immédiate - \"40% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-roquefort-douceur-societe-chez-carrefour-22-12-04-01",
@@ -1891,7 +1948,7 @@
    ],
    "promo": "Remise immédiate - \"30%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-mir-chez-carrefour-22-12-18-01",
@@ -1922,7 +1979,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-x-tra-express-chez-carrefour-22-12-18-01",
@@ -1953,7 +2010,7 @@
    ],
    "promo": "Remise immédiate - \"40%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-caps-x-tra-evasion-chez-carrefour-22-12-18-01",
@@ -1984,7 +2041,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-80-sur-ariel-lenor-dash-22-12-18-01",
@@ -2006,7 +2063,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"80%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-70-sur-la-lessive-skip-22-12-18-01",
@@ -2037,7 +2094,7 @@
    ],
    "promo": "Remise fidélité - \"70%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-lessive-cycle-court-dr-beckmann-100-rembourse-en-bon-dachat-le-29-12",
@@ -2059,7 +2116,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"100%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-70-sur-les-couches-culottes-pampers-maxi-economy-22-12-04-01",
@@ -2081,7 +2138,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"70%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-roquefort-douceur-societe-chez-carrefour-market-22-12-2026-31-12-2026",
@@ -2120,7 +2177,7 @@
    ],
    "promo": "Remise immédiate - \"30% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-boisson-energetique-psychic-chez-carrefour-18-12-2026-31-12-2026",
@@ -2151,7 +2208,7 @@
    ],
    "promo": "Remise immédiate - \"40% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-chicoree-nature-ricore-chez-intermarche-08-12-31-12",
@@ -2206,7 +2263,7 @@
    ],
    "promo": "",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-discs-le-chat-chez-hyper-u-15-12-2026-10-01-2027",
@@ -2237,7 +2294,7 @@
    ],
    "promo": "Remise immédiate - \"40%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-excellence-29-12-le-chat-chez-hyper-u-15-12-2026-10-01-2027",
@@ -2268,7 +2325,7 @@
    ],
    "promo": "Remise immédiate - \"60%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lingettes-29-12-decolor-stop-chez-hyper-u-15-12-2026-10-01-2027",
@@ -2299,7 +2356,7 @@
    ],
    "promo": "Remise immédiate - \"60%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-mir-chez-hyper-u-15-12-2026-10-01-2027",
@@ -2330,7 +2387,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-liquides-vaisselle-mir-chez-auchan-15-12-27-12",
@@ -2361,7 +2418,7 @@
    ],
    "promo": "Remise immédiate - \"2 + 1 Offert\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-tartinable-de-thon-le-savoureux-chez-auchan-15-12-2026-31-12-2026",
@@ -2400,7 +2457,7 @@
    ],
    "promo": "Remise fidélité - \"34% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-coloration-brillance-schwarzkopf-chez-auchan-15-12-2026-27-12-2026",
@@ -2431,7 +2488,7 @@
    ],
    "promo": "Remise immédiate - \"40%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-coloration-kit-racines-schwarzkopf-chez-monoprix-15-12-31-12",
@@ -2462,7 +2519,7 @@
    ],
    "promo": "Remise immédiate - \"34% \"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-market-70-sur-la-lessive-skip-14-12-27-12",
@@ -2493,7 +2550,7 @@
    ],
    "promo": "Remise fidélité - \"70%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-market-80-sur-ariel-lenor-dash-14-12-27-12",
@@ -2515,7 +2572,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"80%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-70-sur-la-lessive-skip-15-12-28-12",
@@ -2546,7 +2603,7 @@
    ],
    "promo": "Remise fidélité - \"70%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-80-sur-ariel-lenor-dash-15-12-28-12",
@@ -2568,7 +2625,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"80%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-caps-x-tra-evasion-chez-auchan-27-10-01-11",
@@ -2607,7 +2664,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-mir-chez-intermarche-drive",
@@ -2662,7 +2719,7 @@
    ],
    "promo": "Remise fidélité - \"40%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-intermarche-jusqua-10-tous-les-jours-sur-les-marques-paturages-paquito-fiorini-labell-may",
@@ -2684,7 +2741,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"Jusqu'à 10%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-netto-15-en-avantage-carte-sur-les-gouters-de-marque-netto-le-mercredi-2",
@@ -2706,7 +2763,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"15%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-auchan-defis-waaoh-cagnottez-jusqua-50e-02-03-29-04-2",
@@ -2728,7 +2785,7 @@
    "extras": [],
    "promo": "",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-carrefour-market-prime-marche-10-ou-15-sur-tous-les-produits-des-rayons-fruits-legumes-bou",
@@ -2750,7 +2807,7 @@
    "extras": [],
    "promo": "Remise fidélité - \"-10% ou -15%\"",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "dealabs-3492570",
@@ -3000,25 +3057,6 @@
    "until": null
   },
   {
-   "id": "dealabs-3489958",
-   "source": "dealabs",
-   "kind": "promo",
-   "store": "E.Leclerc",
-   "brand": "",
-   "title": "Lessive Maison Net 41 lavages - 80 % sur le 2e : les 2 pour 6,84 €, soit ~0,08 € le lavage, Remise Immédiate",
-   "price": 6.84,
-   "drive": false,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-20T12:58:46.000Z",
-   "url": "https://www.dealabs.com/bons-plans/lessive-maison-net-41-lavages-80-sur-le-2e-les-2-pour-684-eur-soit-008-eur-le-lavage-remise-immediate-3489958",
-   "from": null,
-   "until": null
-  },
-  {
    "id": "dealabs-3486315",
    "source": "dealabs",
    "kind": "promo",
@@ -3050,7 +3088,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.5,
-   "published": "2026-12-27T11:50:22.625Z",
+   "published": "2026-12-27T19:50:24.088Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3068,7 +3106,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.5,
-   "published": "2026-12-27T11:50:22.625Z",
+   "published": "2026-12-27T19:50:24.088Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3086,7 +3124,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.4,
-   "published": "2026-12-27T11:50:22.625Z",
+   "published": "2026-12-27T19:50:24.088Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3104,7 +3142,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.3,
-   "published": "2026-12-27T11:50:22.625Z",
+   "published": "2026-12-27T19:50:24.088Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3122,7 +3160,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 1.5,
-   "published": "2026-12-27T11:50:22.625Z",
+   "published": "2026-12-27T19:50:24.088Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3140,7 +3178,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 1.5,
-   "published": "2026-12-27T11:50:22.625Z",
+   "published": "2026-12-27T19:50:24.088Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3158,7 +3196,7 @@
    "odr": 0,
    "app": "À imprimer",
    "off": 2.5,
-   "published": "2026-12-27T11:50:22.625Z",
+   "published": "2026-12-27T19:50:24.088Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3176,7 +3214,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.8,
-   "published": "2026-12-27T11:50:22.625Z",
+   "published": "2026-12-27T19:50:24.088Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3194,7 +3232,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.6,
-   "published": "2026-12-27T11:50:22.625Z",
+   "published": "2026-12-27T19:50:24.088Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3236,7 +3274,7 @@
    ],
    "promo": "",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-shampooing-gliss-gratuit-partout",
@@ -3275,7 +3313,7 @@
    ],
    "promo": "",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lessive-liquide-mir-partout-4",
@@ -3314,7 +3352,7 @@
    ],
    "promo": "",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-bloc-wc-bref-partout-6",
@@ -3353,7 +3391,7 @@
    ],
    "promo": "",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   },
   {
    "id": "ac-lingettes-decolor-stop-partout-6",
@@ -3392,7 +3430,7 @@
    ],
    "promo": "",
    "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-26T19:26:08.387Z"
+   "checked": "2026-12-27T19:50:24.088Z"
   }
  ]
 }
