@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-29T00:13:05.880Z",
+ "updated": "2026-12-29T13:35:22.522Z",
  "sources": [
   {
    "id": "dealabs",
    "name": "Dealabs",
    "ok": true,
    "read": 300,
-   "kept": 30,
+   "kept": 31,
    "rejected": {
-    "pas un supermarché": 214,
+    "pas un supermarché": 210,
     "sans prix": 4,
-    "en double": 5,
-    "une seule ville": 9,
+    "en double": 7,
+    "une seule ville": 10,
     "trop ancienne sans date de fin": 36,
     "expirée": 2
    },
@@ -39,11 +39,10 @@
    "id": "anticrise",
    "name": "Anti-Crise",
    "ok": true,
-   "read": 87,
+   "read": 84,
    "kept": 74,
    "rejected": {
-    "en double": 2,
-    "expirée": 3
+    "en double": 2
    },
    "failed": 0
   },
@@ -114,6 +113,140 @@
  ],
  "offers": [
   {
+   "id": "ac-skyr-a-boire-yoplait-chez-carrefour-22-12-04-01",
+   "source": "anticrise",
+   "url": "https://anti-crise.fr/les-bons-plans-courses/skyr-a-boire-yoplait-chez-carrefour-22-12-04-01/",
+   "store": "Carrefour",
+   "title": "1 Skyr à boire Yoplait",
+   "brand": "Yoplait",
+   "from": "2026-12-22",
+   "until": "2027-01-04",
+   "drive": false,
+   "kind": "promo",
+   "price": 1.08,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "extras": [
+    {
+     "kind": "bon",
+     "app": "Bon à prendre en magasin",
+     "amount": 0.5,
+     "percent": null,
+     "per": 1,
+     "url": "https://anti-crise.fr/les-bons-de-reduction/bon-de-reduction-en-magasin-sur-la-marque-yoplait-de-0-5-euro-2/"
+    },
+    {
+     "kind": "odr",
+     "app": "FidMe",
+     "amount": 0.5,
+     "percent": null,
+     "per": 1,
+     "url": "https://anti-crise.fr/les-bons-de-reduction/offre-de-remboursement-sur-pc-et-application-sur-la-marque-yoplait-de-0-5-euro-avec-fidme-courses-3/"
+    }
+   ],
+   "promo": "Remise immédiate - \"30%\"",
+   "published": "2026-12-29T13:35:22.522Z",
+   "checked": "2026-12-29T13:35:22.522Z"
+  },
+  {
+   "id": "dealabs-3494854",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "Intermarché",
+   "brand": "",
+   "title": "Filet d'1,5 Kg d'Oignon Jaune - Calibre 40/60mm, Catégorie 1, Origine France",
+   "price": 1.29,
+   "drive": false,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2026-12-29T08:58:10.000Z",
+   "url": "https://www.dealabs.com/bons-plans/oignon-jaune-le-filet-de-15-kg-3494854",
+   "from": null,
+   "until": null
+  },
+  {
+   "id": "dealabs-3494809",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "E.Leclerc",
+   "brand": "",
+   "title": "Lot de 5 Kiwis Vert - Variété Hayward, Calibre 80/85g, Catégorie 1, Origine France",
+   "price": 1.5,
+   "drive": false,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2026-12-29T07:58:39.000Z",
+   "url": "https://www.dealabs.com/bons-plans/lot-de-5-kiwis-vert-variete-hayward-categorie-1-origine-france-3494809",
+   "from": null,
+   "until": null
+  },
+  {
+   "id": "dealabs-3494778",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "Carrefour",
+   "brand": "",
+   "title": "Lot de 3 Bidons de 1,35L de Lessive Dash - Différentes Variétés Disponibles",
+   "price": 5.82,
+   "drive": false,
+   "card": 23.26,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2026-12-29T06:58:09.000Z",
+   "url": "https://www.dealabs.com/bons-plans/lot-de-3-bidons-de-lessive-dash-3x30-lavages-differentes-varietes-disponibles-via-2326eur-sur-carte-fidelite-3494778",
+   "from": null,
+   "until": null
+  },
+  {
+   "id": "dealabs-3494770",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "E.Leclerc",
+   "brand": "",
+   "title": "Bouteille de 75cl de Vin Rouge AOP Bordeaux Dourthe La Grande Cuvée 2023 - 14,5°",
+   "price": 4.61,
+   "drive": false,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2026-12-29T06:29:49.000Z",
+   "url": "https://www.dealabs.com/bons-plans/vin-rouge-bordeaux-aop-75-cl-dourthe-la-grande-cuvee-2023-3494770",
+   "from": null,
+   "until": null
+  },
+  {
+   "id": "dealabs-3494742",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "Auchan",
+   "brand": "",
+   "title": "Lot de 2 Packs de 6 Canettes Fanta Citron 33cl (5,32€ pour Fanta Orange - Sélection de magasins)",
+   "price": 5.77,
+   "drive": false,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2026-12-29T01:38:57.000Z",
+   "url": "https://www.dealabs.com/bons-plans/2-packs-de-6-canettes-fanta-citron-12-x-33-cl-3494742",
+   "from": null,
+   "until": null
+  },
+  {
    "id": "ac-auchan-70-cagnottes-sur-les-nettoyants-menagers-ajax-02-01-17-01",
    "source": "anticrise",
    "url": "https://anti-crise.fr/les-bons-plans-courses/auchan-70-cagnottes-sur-les-nettoyants-menagers-ajax-02-01-17-01/",
@@ -183,7 +316,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-28T14:22:57.489Z",
-   "checked": "2026-12-28T14:22:57.489Z"
+   "checked": "2026-12-29T13:35:22.522Z"
   },
   {
    "id": "ac-carrefour-10e-en-bon-dachat-par-tranche-de-30e-dachat-sur-les-foies-gras-26-12-29-12",
@@ -205,7 +338,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"10€\"",
    "published": "2026-12-28T14:22:57.489Z",
-   "checked": "2026-12-28T14:22:57.489Z"
+   "checked": "2026-12-29T13:35:22.522Z"
   },
   {
    "id": "ac-carrefour-10e-en-bon-dachat-des-20e-dachats-sur-les-chocolats-de-noel-28-12-31-12",
@@ -227,7 +360,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"10€\"",
    "published": "2026-12-28T14:22:57.489Z",
-   "checked": "2026-12-28T14:22:57.489Z"
+   "checked": "2026-12-29T13:35:22.522Z"
   },
   {
    "id": "ac-carrefour-10e-en-bon-dachat-tous-les-30e-sur-les-alcools-28-12-31-12",
@@ -249,7 +382,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"10€ par tranche de 30€ d'achats\"",
    "published": "2026-12-28T14:22:57.489Z",
-   "checked": "2026-12-28T14:22:57.489Z"
+   "checked": "2026-12-29T13:35:22.522Z"
   },
   {
    "id": "dealabs-3494327",
@@ -385,44 +518,6 @@
    "until": null
   },
   {
-   "id": "dealabs-3493798",
-   "source": "dealabs",
-   "kind": "promo",
-   "store": "Carrefour",
-   "brand": "",
-   "title": "Bouteille de Lessive liquide Ariel Original - de 1.35L",
-   "price": 2.6,
-   "drive": false,
-   "card": 10.39,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-27T13:55:44.000Z",
-   "url": "https://www.dealabs.com/bons-plans/des-25eur-dachats-lessive-liquide-ariel-original-la-bouteille-de-135l-via-1039-cagnotte-fidelite-3493798",
-   "from": null,
-   "until": null
-  },
-  {
-   "id": "dealabs-3493791",
-   "source": "dealabs",
-   "kind": "promo",
-   "store": "Carrefour",
-   "brand": "",
-   "title": "Lessive Ariel Pods 4 en 1, Touch of Lenor - Pack de 26 capsules",
-   "price": 3.07,
-   "drive": false,
-   "card": 12.28,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-27T13:46:07.000Z",
-   "url": "https://www.dealabs.com/bons-plans/lessive-ariel-pods-4-en-1-touch-of-lenor-pack-de-26-capsules-via-1228eur-cagnotte-fidelite-3493791",
-   "from": null,
-   "until": null
-  },
-  {
    "id": "dealabs-3493683",
    "source": "dealabs",
    "kind": "promo",
@@ -495,25 +590,6 @@
    "off": 0,
    "published": "2026-12-27T07:06:36.000Z",
    "url": "https://www.dealabs.com/bons-plans/bouteille-de-pastis-ricard-1l-45-vol-via-684eur-sur-la-carte-3493590",
-   "from": null,
-   "until": null
-  },
-  {
-   "id": "dealabs-3493456",
-   "source": "dealabs",
-   "kind": "promo",
-   "store": "Netto",
-   "brand": "",
-   "title": "Lot de 2 paquets de Pâtes Coquillettes Netto - 2 x 1 Kg (0,80€ le kilo au lot)",
-   "price": 1.59,
-   "drive": false,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-26T19:12:22.000Z",
-   "url": "https://www.dealabs.com/bons-plans/lot-de-2-paquets-de-pates-coquillettes-netto-2-x-1-kg-080eur-le-kilo-au-lot-3493456",
    "from": null,
    "until": null
   },
@@ -622,7 +698,7 @@
    ],
    "promo": "Remise immédiate - \"30% \"",
    "published": "2026-12-25T12:17:11.035Z",
-   "checked": "2026-12-28T14:22:57.489Z"
+   "checked": "2026-12-29T13:35:22.522Z"
   },
   {
    "id": "dealabs-3492753",
@@ -2447,45 +2523,6 @@
    "checked": "2026-12-29T00:13:05.880Z"
   },
   {
-   "id": "ac-tartinable-de-thon-le-savoureux-chez-auchan-15-12-2026-31-12-2026",
-   "source": "anticrise",
-   "url": "https://anti-crise.fr/les-bons-plans-courses/tartinable-de-thon-le-savoureux-chez-auchan-15-12-2026-31-12-2026/",
-   "store": "Auchan",
-   "title": "Tartinable de thon LE SAVOUREUX",
-   "brand": "LE SAVOUREUX",
-   "from": "2026-12-15",
-   "until": "2026-12-31",
-   "drive": false,
-   "kind": "promo",
-   "price": 1.31,
-   "card": 0.68,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "extras": [
-    {
-     "kind": "odr",
-     "app": "FidMe",
-     "amount": 0.4,
-     "percent": null,
-     "per": 1,
-     "url": "https://anti-crise.fr/les-bons-de-reduction/offre-de-remboursement-sur-pc-et-application-sur-la-marque-le-savoureux-de-0-4-euro-avec-fidme-courses/"
-    },
-    {
-     "kind": "bon",
-     "app": "Bon à prendre en magasin",
-     "amount": 0.4,
-     "percent": null,
-     "per": 1,
-     "url": "https://anti-crise.fr/les-bons-de-reduction/bon-de-reduction-en-magasin-sur-la-marque-le-savoureux-de-0-4-euro/"
-    }
-   ],
-   "promo": "Remise fidélité - \"34% \"",
-   "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-29T00:13:05.880Z"
-  },
-  {
    "id": "ac-coloration-kit-racines-schwarzkopf-chez-monoprix-15-12-31-12",
    "source": "anticrise",
    "url": "https://anti-crise.fr/les-bons-plans-courses/coloration-kit-racines-schwarzkopf-chez-monoprix-15-12-31-12/",
@@ -2812,25 +2849,6 @@
    "until": null
   },
   {
-   "id": "dealabs-3491344",
-   "source": "dealabs",
-   "kind": "promo",
-   "store": "Netto",
-   "brand": "",
-   "title": "Huitres fines bretonnes N°3 - Bourriche de 2 kg",
-   "price": 11.98,
-   "drive": false,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-22T13:13:54.000Z",
-   "url": "https://www.dealabs.com/bons-plans/huitres-fines-bretonnes-n3-bourriche-de-2-kg-3491344",
-   "from": null,
-   "until": null
-  },
-  {
    "id": "dealabs-3486315",
    "source": "dealabs",
    "kind": "promo",
@@ -2850,24 +2868,6 @@
    "until": "2026-12-31"
   },
   {
-   "id": "edbm-274652",
-   "source": "edbm",
-   "kind": "bon",
-   "store": null,
-   "brand": "La Laitière",
-   "title": "Gamme Velours de Crème La Laitière",
-   "price": null,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": "Imprimer ou se faire rembourser",
-   "off": 0.4,
-   "published": "2026-12-29T00:13:05.880Z",
-   "from": null,
-   "until": null,
-   "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
-  },
-  {
    "id": "edbm-240893",
    "source": "edbm",
    "kind": "bon",
@@ -2880,7 +2880,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.5,
-   "published": "2026-12-29T00:13:05.880Z",
+   "published": "2026-12-29T13:35:22.522Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -2898,7 +2898,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.5,
-   "published": "2026-12-29T00:13:05.880Z",
+   "published": "2026-12-29T13:35:22.522Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -2916,7 +2916,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.4,
-   "published": "2026-12-29T00:13:05.880Z",
+   "published": "2026-12-29T13:35:22.522Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -2934,7 +2934,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.3,
-   "published": "2026-12-29T00:13:05.880Z",
+   "published": "2026-12-29T13:35:22.522Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -2952,7 +2952,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 1.5,
-   "published": "2026-12-29T00:13:05.880Z",
+   "published": "2026-12-29T13:35:22.522Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -2970,7 +2970,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 1.5,
-   "published": "2026-12-29T00:13:05.880Z",
+   "published": "2026-12-29T13:35:22.522Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -2988,7 +2988,7 @@
    "odr": 0,
    "app": "À imprimer",
    "off": 2.5,
-   "published": "2026-12-29T00:13:05.880Z",
+   "published": "2026-12-29T13:35:22.522Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3006,7 +3006,25 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.8,
-   "published": "2026-12-29T00:13:05.880Z",
+   "published": "2026-12-29T13:35:22.522Z",
+   "from": null,
+   "until": null,
+   "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
+  },
+  {
+   "id": "edbm-121922",
+   "source": "edbm",
+   "kind": "bon",
+   "store": null,
+   "brand": "Salakis",
+   "title": "Gamme Salakis Tranches",
+   "price": null,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": "Imprimer ou se faire rembourser",
+   "off": 0.6,
+   "published": "2026-12-29T13:35:22.522Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
