@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-29T21:50:53.703Z",
+ "updated": "2026-12-30T12:53:15.553Z",
  "sources": [
   {
    "id": "dealabs",
    "name": "Dealabs",
    "ok": true,
    "read": 300,
-   "kept": 33,
+   "kept": 30,
    "rejected": {
-    "pas un supermarché": 208,
+    "pas un supermarché": 213,
     "sans prix": 4,
-    "une seule ville": 10,
-    "trop ancienne sans date de fin": 37,
+    "une seule ville": 13,
+    "trop ancienne sans date de fin": 32,
     "expirée": 2,
     "en double": 6
    },
@@ -39,8 +39,8 @@
    "id": "anticrise",
    "name": "Anti-Crise",
    "ok": true,
-   "read": 103,
-   "kept": 92,
+   "read": 101,
+   "kept": 90,
    "rejected": {
     "en double": 3
    },
@@ -112,6 +112,44 @@
   }
  ],
  "offers": [
+  {
+   "id": "dealabs-3495551",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "E.Leclerc",
+   "brand": "",
+   "title": "Galette des rois Frangipane Pokémon 5/6 parts",
+   "price": 2.4,
+   "drive": false,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2026-12-30T09:13:54.000Z",
+   "url": "https://www.dealabs.com/bons-plans/galette-frangipane-pokemon-56-parts-3495551",
+   "from": null,
+   "until": null
+  },
+  {
+   "id": "dealabs-3495488",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "E.Leclerc",
+   "brand": "",
+   "title": "Pack de 6 bouteilles de bières La Chouffe - 6x33cl",
+   "price": 7.34,
+   "drive": true,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2026-12-30T07:54:37.000Z",
+   "url": "https://www.dealabs.com/bons-plans/pack-de-6-bieres-la-chouffe-6x33cl-3495488",
+   "from": null,
+   "until": null
+  },
   {
    "id": "ac-filtres-a-cafe-melitta-chez-netto-05-01-11-01",
    "source": "anticrise",
@@ -710,7 +748,7 @@
    ],
    "promo": "Remise immédiate - \"30%\"",
    "published": "2026-12-29T13:35:22.522Z",
-   "checked": "2026-12-29T13:35:22.522Z"
+   "checked": "2026-12-30T12:53:15.553Z"
   },
   {
    "id": "dealabs-3494854",
@@ -877,29 +915,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-28T14:22:57.489Z",
-   "checked": "2026-12-29T13:35:22.522Z"
-  },
-  {
-   "id": "ac-carrefour-10e-en-bon-dachat-par-tranche-de-30e-dachat-sur-les-foies-gras-26-12-29-12",
-   "source": "anticrise",
-   "url": "https://anti-crise.fr/les-bons-plans-courses/carrefour-10e-en-bon-dachat-par-tranche-de-30e-dachat-sur-les-foies-gras-26-12-29-12/",
-   "store": "Carrefour",
-   "title": "10€ en Bon d&rsquo;Achat par tranche de 30€ d&rsquo;achat sur les Foies Gras",
-   "brand": "Multi-Marques",
-   "from": "2026-12-26",
-   "until": "2026-12-29",
-   "drive": false,
-   "kind": "rayon",
-   "price": null,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "extras": [],
-   "promo": "Remise en bon d'achat - \"10€\"",
-   "published": "2026-12-28T14:22:57.489Z",
-   "checked": "2026-12-29T13:35:22.522Z"
+   "checked": "2026-12-30T12:53:15.553Z"
   },
   {
    "id": "ac-carrefour-10e-en-bon-dachat-des-20e-dachats-sur-les-chocolats-de-noel-28-12-31-12",
@@ -921,7 +937,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"10€\"",
    "published": "2026-12-28T14:22:57.489Z",
-   "checked": "2026-12-29T13:35:22.522Z"
+   "checked": "2026-12-30T12:53:15.553Z"
   },
   {
    "id": "ac-carrefour-10e-en-bon-dachat-tous-les-30e-sur-les-alcools-28-12-31-12",
@@ -943,7 +959,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"10€ par tranche de 30€ d'achats\"",
    "published": "2026-12-28T14:22:57.489Z",
-   "checked": "2026-12-29T13:35:22.522Z"
+   "checked": "2026-12-30T12:53:15.553Z"
   },
   {
    "id": "dealabs-3494327",
@@ -1060,25 +1076,6 @@
    "until": null
   },
   {
-   "id": "dealabs-3493912",
-   "source": "dealabs",
-   "kind": "rayon",
-   "store": "Carrefour",
-   "brand": "",
-   "title": "10€ offerts en bon d'achat par tranche de 30€ sur les champagnes et effervescents (jusqu'à 30€ offerts)",
-   "price": null,
-   "drive": false,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-27T19:11:29.000Z",
-   "url": "https://www.dealabs.com/bons-plans/10eur-offerts-en-bon-dachat-par-tranche-de-30eur-sur-les-champagnes-et-effervescents-jusqua-30eur-offerts-3493912",
-   "from": null,
-   "until": null
-  },
-  {
    "id": "dealabs-3493683",
    "source": "dealabs",
    "kind": "promo",
@@ -1113,63 +1110,6 @@
    "off": 0,
    "published": "2026-12-27T08:33:03.000Z",
    "url": "https://www.dealabs.com/bons-plans/10eur-en-bon-dachat-par-tranche-de-20eur-dachat-sur-les-chocolats-de-noel-3493612",
-   "from": null,
-   "until": null
-  },
-  {
-   "id": "dealabs-3493605",
-   "source": "dealabs",
-   "kind": "rayon",
-   "store": "Carrefour",
-   "brand": "",
-   "title": "50% en 2 bons d'achat dès 10€ par rayon - Cafés, thés, saumons et truites fumés, surgelés",
-   "price": null,
-   "drive": false,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-27T08:12:07.000Z",
-   "url": "https://www.dealabs.com/bons-plans/carrefour-market-50-en-bons-dachat-des-10eur-sur-cafesthes-saumonstruites-fumes-et-surgeles-aujourdhui-2712-3493605",
-   "from": null,
-   "until": null
-  },
-  {
-   "id": "dealabs-3493590",
-   "source": "dealabs",
-   "kind": "promo",
-   "store": "E.Leclerc",
-   "brand": "",
-   "title": "Bouteille d'1L Pastis Ricard - 45% vol",
-   "price": 13.29,
-   "drive": false,
-   "card": 6.84,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-27T07:06:36.000Z",
-   "url": "https://www.dealabs.com/bons-plans/bouteille-de-pastis-ricard-1l-45-vol-via-684eur-sur-la-carte-3493590",
-   "from": null,
-   "until": null
-  },
-  {
-   "id": "dealabs-3493345",
-   "source": "dealabs",
-   "kind": "rayon",
-   "store": "Carrefour",
-   "brand": "",
-   "title": "10€ offerts en bon d'achat par tranche de 30€ d'achat sur l'alcool (max 30€ de bon)",
-   "price": null,
-   "drive": false,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-26T14:56:49.000Z",
-   "url": "https://www.dealabs.com/bons-plans/10eur-offerts-tous-les-30eur-dachat-sur-lalcool-dans-la-limite-de-90eur-dachats-3493345",
    "from": null,
    "until": null
   },
@@ -1221,7 +1161,7 @@
    ],
    "promo": "Remise immédiate - \"30% \"",
    "published": "2026-12-25T12:17:11.035Z",
-   "checked": "2026-12-29T13:35:22.522Z"
+   "checked": "2026-12-30T12:53:15.553Z"
   },
   {
    "id": "dealabs-3492753",
@@ -2808,28 +2748,6 @@
    "checked": "2026-12-29T21:50:53.703Z"
   },
   {
-   "id": "ac-carrefour-lessive-cycle-court-dr-beckmann-100-rembourse-en-bon-dachat-le-29-12",
-   "source": "anticrise",
-   "url": "https://anti-crise.fr/les-bons-plans-courses/carrefour-lessive-cycle-court-dr-beckmann-100-rembourse-en-bon-dachat-le-29-12/",
-   "store": "Carrefour",
-   "title": "Lessive Cycle court Dr Beckmann 100% remboursé en Bon d&rsquo;Achat",
-   "brand": "Dr. Beckmann",
-   "from": null,
-   "until": "2026-12-29",
-   "drive": false,
-   "kind": "rayon",
-   "price": null,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "extras": [],
-   "promo": "Remise en bon d'achat - \"100%\"",
-   "published": "2026-12-24T16:34:39.272Z",
-   "checked": "2026-12-29T21:50:53.703Z"
-  },
-  {
    "id": "ac-carrefour-70-sur-les-couches-culottes-pampers-maxi-economy-22-12-04-01",
    "source": "anticrise",
    "url": "https://anti-crise.fr/les-bons-plans-courses/carrefour-70-sur-les-couches-culottes-pampers-maxi-economy-22-12-04-01/",
@@ -3353,25 +3271,6 @@
    "until": "2027-01-10"
   },
   {
-   "id": "dealabs-3486315",
-   "source": "dealabs",
-   "kind": "promo",
-   "store": "Intermarché",
-   "brand": "",
-   "title": "Lot de 2 paquets de 1kg café en grains Meo Excellence",
-   "price": 26.78,
-   "drive": false,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-15T08:37:02.000Z",
-   "url": "https://www.dealabs.com/bons-plans/lot-de-2-packets-de-1kg-cafe-en-grain-meo-excellence-3486315",
-   "from": "2026-12-22",
-   "until": "2026-12-31"
-  },
-  {
    "id": "edbm-240893",
    "source": "edbm",
    "kind": "bon",
@@ -3384,7 +3283,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.5,
-   "published": "2026-12-29T21:50:53.703Z",
+   "published": "2026-12-30T12:53:15.553Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3402,7 +3301,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.5,
-   "published": "2026-12-29T21:50:53.703Z",
+   "published": "2026-12-30T12:53:15.553Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3420,7 +3319,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.4,
-   "published": "2026-12-29T21:50:53.703Z",
+   "published": "2026-12-30T12:53:15.553Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3438,7 +3337,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.3,
-   "published": "2026-12-29T21:50:53.703Z",
+   "published": "2026-12-30T12:53:15.553Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3456,7 +3355,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 1.5,
-   "published": "2026-12-29T21:50:53.703Z",
+   "published": "2026-12-30T12:53:15.553Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3474,7 +3373,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 1.5,
-   "published": "2026-12-29T21:50:53.703Z",
+   "published": "2026-12-30T12:53:15.553Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3492,7 +3391,7 @@
    "odr": 0,
    "app": "À imprimer",
    "off": 2.5,
-   "published": "2026-12-29T21:50:53.703Z",
+   "published": "2026-12-30T12:53:15.553Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3510,7 +3409,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.8,
-   "published": "2026-12-29T21:50:53.703Z",
+   "published": "2026-12-30T12:53:15.553Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3528,7 +3427,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.6,
-   "published": "2026-12-29T21:50:53.703Z",
+   "published": "2026-12-30T12:53:15.553Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
