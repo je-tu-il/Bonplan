@@ -1,8 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { anticriseFiche, anticriseListe, bestGifts, dealabs, ebuyclub, enviedebienmanger, igraal, mavieencouleurs, poulpeo, returns, verify, dates, storeName } from '../collect/sources.mjs';
 import { live, stack, totals, when, freshness, matchProduct, search } from '../src/core.ts';
+import {
+  AFFILIATE_DISCLOSURE,
+  AUTO_RENEW_TERMS,
+  BONPLAN_PRO_PLANS,
+  computeMonthlySavings,
+  getExpiringVouchers,
+  isPartnerAffiliateUrl,
+  offerSavingsAmount,
+} from '../src/monetization.ts';
 
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const NOW = '2026-12-23T08:00:00.000Z';
 const item = (title, merchant, text = '', date = 'Wed, 23 Dec 2026 06:30:49 +0100') => `<item><pepper:merchant ${merchant}/><title><![CDATA[${title}]]></title><description><![CDATA[${text}]]></description><link>https://www.dealabs.com/bons-plans/x-349?utm=1</link><pubDate>${date}</pubDate></item>`;
 
@@ -81,4 +94,55 @@ test('cartes cadeaux : meilleur taux par enseigne', () => {
   const e = ebuyclub("<span>CASHBACK EN BON D&#x27;ACHAT<!-- --> <!-- -->MONOPRIX MAGASINS</span></a><span>CASHBACK EN BON D&#x27;ACHAT</span><span></span><div>3,5<!-- -->%</div>");
   const i = igraal('{\\"name\\":\\"Carrefour Courses\\",\\"logo\\":\\"/a.jpg\\",\\"activeVouchersCount\\":10,\\"activeGiftCard\\":{\\"userCashbackPercentValue\\":4,');
   assert.deepEqual(bestGifts([...e, ...i, { store: 'Carrefour', rate: 3.6 }]).map(g => [g.store, g.rate]), [['Carrefour', 4], ['Monoprix', 3.5]]);
+});
+
+test('Bonplan+ : tableau de bord économies mensuelles & alertes bons expirants', () => {
+  const [promo] = dealabs(item('Yaourts Siggis x8 (via 1€ sur la carte et ODR 0,50€)', 'name="Carrefour" price="1,50€"'));
+  const bon = { ...promo, id: 'bon-1', kind: 'bon', store: 'Lidl', brand: 'Lavazza', price: null, card: 0, odr: 0, off: 1.25 };
+  assert.equal(offerSavingsAmount(promo, [promo], []), 1.5);
+  assert.equal(offerSavingsAmount(bon, [promo, bon], []), 1.25);
+
+  const summary = computeMonthlySavings([promo, bon], [promo, bon], [], '2026-12');
+  assert.equal(summary.totalSaved, 2.75);
+  assert.equal(summary.checkedCount, 2);
+  assert.equal(summary.projectedYearly, 33);
+  assert.deepEqual(summary.byStore, [
+    { store: 'Carrefour', saved: 1.5, count: 1 },
+    { store: 'Lidl', saved: 1.25, count: 1 },
+  ]);
+
+  const alerts = getExpiringVouchers([
+    { id: 'v1', name: 'Café', until: '2026-12-22', image: '' },
+    { id: 'v2', name: 'Pâtes', until: '2026-12-23', image: '' },
+    { id: 'v3', name: 'Lessive', until: '2026-12-26', image: '' },
+    { id: 'v4', name: 'Thé', until: '2026-12-30', image: '' },
+  ], '2026-12-23', 3);
+  assert.deepEqual(alerts.map(a => [a.voucher.id, a.daysLeft, a.severity]), [
+    ['v1', -1, 'expired'],
+    ['v2', 0, 'urgent'],
+    ['v3', 3, 'soon'],
+  ]);
+});
+
+test('Bonplan+ : offres Pro, mentions Apple 3.1.2, affiliation et conformité CI/Privacy', () => {
+  assert.equal(BONPLAN_PRO_PLANS.length, 2);
+  assert.equal(BONPLAN_PRO_PLANS[0].priceEur, 1.99);
+  assert.equal(BONPLAN_PRO_PLANS[0].trialDays, 3);
+  assert.equal(BONPLAN_PRO_PLANS[1].priceEur, 14.99);
+  assert.equal(BONPLAN_PRO_PLANS[1].trialDays, 3);
+  assert.match(AUTO_RENEW_TERMS.fr, /24 heures/);
+  assert.match(AUTO_RENEW_TERMS.en, /24 hours/);
+  assert.match(AFFILIATE_DISCLOSURE.fr, /partenaire/i);
+  assert.match(AFFILIATE_DISCLOSURE.en, /partner/i);
+  assert.equal(isPartnerAffiliateUrl('https://www.shopmium.com/fr'), true);
+
+  const privacyManifest = readFileSync(resolve(ROOT, 'PrivacyInfo.xcprivacy'), 'utf8');
+  assert.match(privacyManifest, /NSPrivacyAccessedAPICategoryUserDefaults/);
+  assert.match(privacyManifest, /CA92\.1/);
+
+  const workflow = readFileSync(resolve(ROOT, '.github/workflows/mobile.yml'), 'utf8');
+  assert.match(workflow, /npm test/);
+  assert.match(workflow, /ITSAppUsesNonExemptEncryption/);
+  assert.match(workflow, /PrivacyInfo\.xcprivacy/);
+  assert.match(workflow, /MARKETING_VERSION=1\.2\.0 CURRENT_PROJECT_VERSION=3/);
 });
