@@ -1,16 +1,16 @@
 {
- "updated": "2027-01-01T21:42:28.314Z",
+ "updated": "2027-01-02T12:17:31.803Z",
  "sources": [
   {
    "id": "dealabs",
    "name": "Dealabs",
    "ok": true,
    "read": 300,
-   "kept": 34,
+   "kept": 37,
    "rejected": {
-    "pas un supermarché": 207,
-    "une seule ville": 17,
-    "en double": 6,
+    "pas un supermarché": 203,
+    "une seule ville": 16,
+    "en double": 8,
     "trop ancienne sans date de fin": 32,
     "sans prix": 3,
     "expirée": 1
@@ -39,8 +39,8 @@
    "id": "anticrise",
    "name": "Anti-Crise",
    "ok": true,
-   "read": 87,
-   "kept": 80,
+   "read": 88,
+   "kept": 81,
    "rejected": {
     "en double": 2
    },
@@ -112,6 +112,140 @@
   }
  ],
  "offers": [
+  {
+   "id": "ac-croquettes-chiens-friskies-chez-match-05-01-17-01",
+   "source": "anticrise",
+   "url": "https://anti-crise.fr/les-bons-plans-courses/croquettes-chiens-friskies-chez-match-05-01-17-01/",
+   "store": "Match",
+   "title": "2 paquets de Croquettes chiens Friskies",
+   "brand": "Friskies",
+   "from": "2027-01-05",
+   "until": "2027-01-17",
+   "drive": false,
+   "kind": "promo",
+   "price": 9.98,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "extras": [
+    {
+     "kind": "odr",
+     "app": "FidMe",
+     "amount": 1.4,
+     "percent": null,
+     "per": 1,
+     "url": "https://anti-crise.fr/les-bons-de-reduction/offre-de-remboursement-sur-pc-et-application-sur-la-marque-friskies-de-1-4-euro-avec-fidme-courses/"
+    },
+    {
+     "kind": "bon",
+     "app": "Bon à prendre en magasin",
+     "amount": 1.4,
+     "percent": null,
+     "per": 1,
+     "url": "https://anti-crise.fr/les-bons-de-reduction/bon-de-reduction-en-magasin-sur-la-marque-friskies-de-1-4-euro-4/"
+    }
+   ],
+   "promo": "Remise immédiate - \"67% sur le 2ème produit\"",
+   "published": "2027-01-02T12:17:31.803Z",
+   "checked": "2027-01-02T12:17:31.803Z"
+  },
+  {
+   "id": "dealabs-3497745",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "Lidl",
+   "brand": "",
+   "title": "Sac de Croquettes Max's World - 13 Kg, 2 Variétés au Choix, pour Chien Adulte",
+   "price": 10.99,
+   "drive": false,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2027-01-02T11:45:27.000Z",
+   "url": "https://www.dealabs.com/bons-plans/sac-de-croquettes-pour-chien-adulte-maxs-world-13-kg-2-varietes-au-choix-3497745",
+   "from": null,
+   "until": null
+  },
+  {
+   "id": "dealabs-3497734",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "Lidl",
+   "brand": "",
+   "title": "Filet de Pommes de terre rouges à chair ferme - 3 kg, origine France",
+   "price": 2.74,
+   "drive": false,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2027-01-02T11:34:28.000Z",
+   "url": "https://www.dealabs.com/bons-plans/pommes-de-terre-rouges-a-chair-ferme-filet-de-3-kg-origine-france-3497734",
+   "from": null,
+   "until": null
+  },
+  {
+   "id": "dealabs-3497690",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "Carrefour",
+   "brand": "",
+   "title": "Café en Grains MEO Excellence 100% Arabica",
+   "price": 9.49,
+   "drive": false,
+   "card": 0,
+   "voucher": 9.5,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2027-01-02T10:57:42.000Z",
+   "url": "https://www.dealabs.com/bons-plans/cafe-en-grains-meo-excellence-100-arabica-via-950eur-en-bon-dachat-3497690",
+   "from": "2027-01-02",
+   "until": "2027-01-04"
+  },
+  {
+   "id": "dealabs-3497586",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "Carrefour",
+   "brand": "",
+   "title": "Cafetière Nespresso Vertuo Next YY5901FD - Noir, avec 52 Capsules Krups",
+   "price": 49.99,
+   "drive": false,
+   "card": 10,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2027-01-02T08:24:34.000Z",
+   "url": "https://www.dealabs.com/bons-plans/machine-a-cafe-nespresso-vertuo-next-noir-mat-avec-52-capsules-incluses-3497586",
+   "from": null,
+   "until": null
+  },
+  {
+   "id": "dealabs-3497555",
+   "source": "dealabs",
+   "kind": "promo",
+   "store": "Carrefour",
+   "brand": "",
+   "title": "34% remboursé sur la Carte de Fidélité sur tout Ben & Jerry's - Ex : Pot de Glace de 465ml de Cookie Dough",
+   "price": 2.47,
+   "drive": false,
+   "card": 1.28,
+   "voucher": 0,
+   "odr": 0,
+   "app": null,
+   "off": 0,
+   "published": "2027-01-02T07:40:39.000Z",
+   "url": "https://www.dealabs.com/bons-plans/34-davantage-fidelite-sur-tout-ben-jerrys-ex-pot-de-glace-ben-jerrys-cookie-dough-465ml-via-128eur-sur-carte-fidelite-3497555",
+   "from": null,
+   "until": null
+  },
   {
    "id": "ac-intermarche-50-en-en-avantage-carte-sur-omo-et-cajoline-26-12-17-01",
    "source": "anticrise",
@@ -309,7 +443,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"8€ tous les 20€ d’achat\"",
    "published": "2026-12-31T13:10:22.621Z",
-   "checked": "2027-01-01T13:42:22.079Z"
+   "checked": "2027-01-02T12:17:31.803Z"
   },
   {
    "id": "ac-coeur-coulant-chocolat-bonne-maman-chez-carrefour-02-01-18-01",
@@ -348,7 +482,7 @@
    ],
    "promo": "Remise immédiate - \"50% sur le 2ème produit\"",
    "published": "2026-12-31T13:10:22.621Z",
-   "checked": "2027-01-01T13:42:22.079Z"
+   "checked": "2027-01-02T12:17:31.803Z"
   },
   {
    "id": "ac-carrefour-market-5e-en-bon-dachat-tous-les-15e-sur-lhygiene-la-beaute-02-01-04-01",
@@ -370,7 +504,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"5€\"",
    "published": "2026-12-31T13:10:22.621Z",
-   "checked": "2027-01-01T13:42:22.079Z"
+   "checked": "2027-01-02T12:17:31.803Z"
   },
   {
    "id": "ac-carrefour-10e-en-bon-dachat-des-20e-sur-les-chocolats-de-noel-02-01-04-01",
@@ -392,7 +526,7 @@
    "extras": [],
    "promo": "Remise en bon d'achat - \"10€\"",
    "published": "2026-12-31T13:10:22.621Z",
-   "checked": "2027-01-01T13:42:22.079Z"
+   "checked": "2027-01-02T12:17:31.803Z"
   },
   {
    "id": "dealabs-3496445",
@@ -581,25 +715,6 @@
    "off": 0,
    "published": "2026-12-30T18:27:49.000Z",
    "url": "https://www.dealabs.com/bons-plans/lot-de-6-kiwi-jaunes-sungold-zespri-origine-italie-3495949",
-   "from": null,
-   "until": null
-  },
-  {
-   "id": "dealabs-3495877",
-   "source": "dealabs",
-   "kind": "promo",
-   "store": "Intermarché",
-   "brand": "",
-   "title": "Pâte à tartiner aux noisettes et au cacao Nutella 1 kg",
-   "price": 4.86,
-   "drive": false,
-   "card": 2.5,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-30T16:18:44.000Z",
-   "url": "https://www.dealabs.com/bons-plans/pate-a-tartiner-aux-noisettes-et-au-cacao-nutella-1-kg-3495877",
    "from": null,
    "until": null
   },
@@ -1201,7 +1316,7 @@
    ],
    "promo": "Remise immédiate - \"30%\"",
    "published": "2026-12-29T13:35:22.522Z",
-   "checked": "2027-01-01T13:42:22.079Z"
+   "checked": "2027-01-02T12:17:31.803Z"
   },
   {
    "id": "dealabs-3494854",
@@ -1261,25 +1376,6 @@
    "until": null
   },
   {
-   "id": "dealabs-3494770",
-   "source": "dealabs",
-   "kind": "promo",
-   "store": "E.Leclerc",
-   "brand": "",
-   "title": "Bouteille de 75cl de Vin Rouge AOP Bordeaux Dourthe La Grande Cuvée 2023 - 14,5°",
-   "price": 4.61,
-   "drive": false,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": null,
-   "off": 0,
-   "published": "2026-12-29T06:29:49.000Z",
-   "url": "https://www.dealabs.com/bons-plans/vin-rouge-bordeaux-aop-75-cl-dourthe-la-grande-cuvee-2023-3494770",
-   "from": null,
-   "until": null
-  },
-  {
    "id": "ac-auchan-70-cagnottes-sur-les-nettoyants-menagers-ajax-02-01-17-01",
    "source": "anticrise",
    "url": "https://anti-crise.fr/les-bons-plans-courses/auchan-70-cagnottes-sur-les-nettoyants-menagers-ajax-02-01-17-01/",
@@ -1330,7 +1426,7 @@
    ],
    "promo": "Remise immédiate - \"80% sur le 2ème produit\"",
    "published": "2026-12-28T14:22:57.489Z",
-   "checked": "2027-01-01T13:42:22.079Z"
+   "checked": "2027-01-02T12:17:31.803Z"
   },
   {
    "id": "dealabs-3494301",
@@ -1475,7 +1571,7 @@
    ],
    "promo": "Remise immédiate - \"30% \"",
    "published": "2026-12-25T12:17:11.035Z",
-   "checked": "2027-01-01T13:42:22.079Z"
+   "checked": "2027-01-02T12:17:31.803Z"
   },
   {
    "id": "ac-lessive-liquide-maison-verte-chez-hyper-u-05-01-17-01",
@@ -3089,6 +3185,24 @@
    "until": "2027-01-10"
   },
   {
+   "id": "edbm-277779",
+   "source": "edbm",
+   "kind": "bon",
+   "store": null,
+   "brand": "Smarties, KitKat, Flanby ou Nesquik",
+   "title": "Gamme Smarties, KitKat, Flanby ou Nesquik",
+   "price": null,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": "Imprimer ou se faire rembourser",
+   "off": 0.4,
+   "published": "2027-01-02T12:17:31.803Z",
+   "from": null,
+   "until": null,
+   "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
+  },
+  {
    "id": "edbm-277773",
    "source": "edbm",
    "kind": "bon",
@@ -3101,7 +3215,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.5,
-   "published": "2027-01-01T21:42:28.314Z",
+   "published": "2027-01-02T12:17:31.803Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3119,7 +3233,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.5,
-   "published": "2027-01-01T21:42:28.314Z",
+   "published": "2027-01-02T12:17:31.803Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3137,7 +3251,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.4,
-   "published": "2027-01-01T21:42:28.314Z",
+   "published": "2027-01-02T12:17:31.803Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3155,7 +3269,25 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.3,
-   "published": "2027-01-01T21:42:28.314Z",
+   "published": "2027-01-02T12:17:31.803Z",
+   "from": null,
+   "until": null,
+   "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
+  },
+  {
+   "id": "edbm-132804",
+   "source": "edbm",
+   "kind": "bon",
+   "store": null,
+   "brand": "Lactel",
+   "title": "Lactel Vitamine D 6x1L écrémé, demi-écrémé ou entier",
+   "price": null,
+   "card": 0,
+   "voucher": 0,
+   "odr": 0,
+   "app": "Imprimer ou se faire rembourser",
+   "off": 1.5,
+   "published": "2027-01-02T12:17:31.803Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3173,7 +3305,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.8,
-   "published": "2027-01-01T21:42:28.314Z",
+   "published": "2027-01-02T12:17:31.803Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3191,7 +3323,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.6,
-   "published": "2027-01-01T21:42:28.314Z",
+   "published": "2027-01-02T12:17:31.803Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
@@ -3209,43 +3341,7 @@
    "odr": 0,
    "app": "Imprimer ou se faire rembourser",
    "off": 0.7,
-   "published": "2027-01-01T21:42:28.314Z",
-   "from": null,
-   "until": null,
-   "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
-  },
-  {
-   "id": "edbm-105246",
-   "source": "edbm",
-   "kind": "bon",
-   "store": null,
-   "brand": "La Laitière",
-   "title": "La Laitière Riz au lait et Semoule au lait",
-   "price": null,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": "Imprimer ou se faire rembourser",
-   "off": 0.5,
-   "published": "2027-01-01T21:42:28.314Z",
-   "from": null,
-   "until": null,
-   "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
-  },
-  {
-   "id": "edbm-95711",
-   "source": "edbm",
-   "kind": "bon",
-   "store": null,
-   "brand": "Primevère",
-   "title": "Gamme Primevère",
-   "price": null,
-   "card": 0,
-   "voucher": 0,
-   "odr": 0,
-   "app": "Imprimer ou se faire rembourser",
-   "off": 0.5,
-   "published": "2027-01-01T21:42:28.314Z",
+   "published": "2027-01-02T12:17:31.803Z",
    "from": null,
    "until": null,
    "url": "https://www.enviedebienmanger.fr/bons-de-reduction"
